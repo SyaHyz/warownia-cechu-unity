@@ -1,8 +1,11 @@
 {
   "dependencies": {
     "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
+    "com.unity.2d.animation": "17.0.4",
+    "com.unity.2d.psdimporter": "16.0.3",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.2d.tilemap": "1.0.0",
+    "com.unity.cinemachine": "6.7.0",
     "com.unity.render-pipelines.universal": "17.7.0",
     "com.unity.test-framework": "1.4.5",
     "com.unity.ugui": "2.0.0",

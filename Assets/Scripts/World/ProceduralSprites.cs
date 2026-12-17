@@ -1,0 +1,226 @@
+using UnityEngine;
+
+namespace WarowniaCechu.World
+{
+    /// <summary>
+    /// Builds crisp comic-ink runtime sprites for the Witcher hero, quest markers, banners, and pickups.
+    /// </summary>
+    public static class ProceduralSprites
+    {
+        public static Sprite CreateWitcherSprite(Color cloakColor, Color trimColor)
+        {
+            const int w = 64;
+            const int h = 80;
+            Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Bilinear
+            };
+            Color clear = new Color(0, 0, 0, 0);
+            Color ink = new Color(0.08f, 0.06f, 0.05f, 1f);
+            Color steel = new Color(0.84f, 0.87f, 0.91f, 1f);
+            Color silver = new Color(0.93f, 0.78f, 0.45f, 1f);
+            Color skin = new Color(0.90f, 0.80f, 0.69f, 1f);
+            Color hair = new Color(0.92f, 0.90f, 0.86f, 1f);
+            Color boots = new Color(0.15f, 0.11f, 0.08f, 1f);
+
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                    tex.SetPixel(x, y, clear);
+
+            // Ground shadow
+            DrawEllipse(tex, 32, 9, 16, 6, new Color(0.05f, 0.04f, 0.03f, 0.45f));
+
+            // Crossed swords behind back
+            DrawLine(tex, 20, 68, 44, 34, 4, ink);
+            DrawLine(tex, 20, 68, 44, 34, 2, steel);
+            DrawLine(tex, 44, 68, 20, 34, 4, ink);
+            DrawLine(tex, 44, 68, 20, 34, 2, silver);
+
+            // Boots
+            DrawRect(tex, 23, 10, 7, 12, boots, ink);
+            DrawRect(tex, 34, 10, 7, 12, boots, ink);
+
+            // Hooded Witcher cloak trapezoid
+            for (int y = 18; y <= 50; y++)
+            {
+                float t = (y - 18f) / 32f;
+                int halfW = Mathf.RoundToInt(Mathf.Lerp(15f, 10f, t));
+                for (int x = 32 - halfW; x <= 32 + halfW; x++)
+                {
+                    bool border = x <= 32 - halfW + 1 || x >= 32 + halfW - 1 || y <= 19 || y >= 49;
+                    bool trim = y >= 21 && y <= 23 && !border;
+                    tex.SetPixel(x, y, border ? ink : (trim ? trimColor : cloakColor));
+                }
+            }
+
+            // Head + white hair
+            DrawCircle(tex, 32, 57, 9, ink);
+            DrawCircle(tex, 32, 57, 7, skin);
+            for (int y = 57; y <= 67; y++)
+                for (int x = 22; x <= 42; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), new Vector2(32, 59));
+                    if (d <= 8.8f && d >= 6.8f) tex.SetPixel(x, y, ink);
+                    else if (d < 6.8f) tex.SetPixel(x, y, hair);
+                }
+
+            // Golden medallion glint
+            DrawCircle(tex, 34, 45, 2, silver);
+
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.12f), 64f);
+        }
+
+        public static Sprite CreateDiamondMarkerSprite(Color fill, Color border)
+        {
+            const int s = 48;
+            Texture2D tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+            Color clear = new Color(0, 0, 0, 0);
+            int half = s / 2;
+
+            for (int y = 0; y < s; y++)
+            {
+                for (int x = 0; x < s; x++)
+                {
+                    int manhattan = Mathf.Abs(x - half) + Mathf.Abs(y - half);
+                    if (manhattan <= half - 2 && manhattan >= half - 6)
+                        tex.SetPixel(x, y, border);
+                    else if (manhattan < half - 6)
+                        tex.SetPixel(x, y, fill);
+                    else
+                        tex.SetPixel(x, y, clear);
+                }
+            }
+            // Golden exclamation mark in center
+            DrawRect(tex, half - 2, half - 1, 5, 11, border, border);
+            DrawRect(tex, half - 2, half - 8, 5, 4, border, border);
+
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 64f);
+        }
+
+        public static Sprite CreateBannerSprite(Color clothColor)
+        {
+            const int w = 48;
+            const int h = 64;
+            Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            Color clear = new Color(0, 0, 0, 0);
+            Color ink = new Color(0.08f, 0.06f, 0.05f, 1f);
+            Color gold = new Color(0.95f, 0.80f, 0.45f, 1f);
+
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                    tex.SetPixel(x, y, clear);
+
+            // Pole
+            DrawRect(tex, 10, 4, 4, 54, gold, ink);
+
+            // Pennant cloth
+            for (int y = 30; y <= 55; y++)
+            {
+                int notch = Mathf.Abs(y - 42);
+                int maxX = 36 + notch / 2;
+                for (int x = 14; x <= Mathf.Min(w - 2, maxX); x++)
+                {
+                    bool edge = y == 30 || y == 55 || x >= maxX - 1;
+                    tex.SetPixel(x, y, edge ? ink : clothColor);
+                }
+            }
+            DrawCircle(tex, 24, 42, 3, gold);
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.25f, 0.08f), 64f);
+        }
+
+        public static Sprite CreatePickupSprite(string kind)
+        {
+            const int s = 44;
+            Texture2D tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+            Color clear = new Color(0, 0, 0, 0);
+            Color ink = new Color(0.08f, 0.06f, 0.05f, 1f);
+
+            for (int y = 0; y < s; y++)
+                for (int x = 0; x < s; x++)
+                    tex.SetPixel(x, y, clear);
+
+            Color main = kind switch
+            {
+                "gold" => new Color(0.84f, 0.62f, 0.22f, 1f),
+                "supplies" => new Color(0.45f, 0.68f, 0.42f, 1f),
+                "recruits" => new Color(0.35f, 0.56f, 0.78f, 1f),
+                _ => new Color(0.75f, 0.48f, 0.22f, 1f)
+            };
+            Color accent = new Color(0.98f, 0.87f, 0.50f, 1f);
+
+            // Soft glow halo
+            DrawCircle(tex, 22, 22, 20, new Color(main.r, main.g, main.b, 0.28f));
+            DrawCircle(tex, 22, 22, 13, ink);
+            DrawCircle(tex, 22, 22, 10, main);
+            DrawCircle(tex, 22, 22, 5, accent);
+
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 64f);
+        }
+
+        public static Sprite CreateSoftGlowSprite()
+        {
+            const int s = 64;
+            Texture2D tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+            float half = s * 0.5f;
+            for (int y = 0; y < s; y++)
+            {
+                for (int x = 0; x < s; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), new Vector2(half, half)) / half;
+                    float a = Mathf.Clamp01(1f - d);
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, a * a));
+                }
+            }
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 64f);
+        }
+
+        private static void DrawCircle(Texture2D tex, int cx, int cy, int r, Color col)
+        {
+            for (int y = cy - r; y <= cy + r; y++)
+                for (int x = cx - r; x <= cx + r; x++)
+                    if (x >= 0 && y >= 0 && x < tex.width && y < tex.height)
+                        if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= r * r)
+                            tex.SetPixel(x, y, col);
+        }
+
+        private static void DrawEllipse(Texture2D tex, int cx, int cy, int rx, int ry, Color col)
+        {
+            for (int y = cy - ry; y <= cy + ry; y++)
+                for (int x = cx - rx; x <= cx + rx; x++)
+                    if (x >= 0 && y >= 0 && x < tex.width && y < tex.height)
+                    {
+                        float nx = (x - cx) / (float)rx;
+                        float ny = (y - cy) / (float)ry;
+                        if (nx * nx + ny * ny <= 1f) tex.SetPixel(x, y, col);
+                    }
+        }
+
+        private static void DrawRect(Texture2D tex, int x0, int y0, int w, int h, Color fill, Color border)
+        {
+            for (int y = y0; y < y0 + h; y++)
+                for (int x = x0; x < x0 + w; x++)
+                    if (x >= 0 && y >= 0 && x < tex.width && y < tex.height)
+                    {
+                        bool b = x == x0 || y == y0 || x == x0 + w - 1 || y == y0 + h - 1;
+                        tex.SetPixel(x, y, b ? border : fill);
+                    }
+        }
+
+        private static void DrawLine(Texture2D tex, int x0, int y0, int x1, int y1, int radius, Color col)
+        {
+            int steps = Mathf.Max(Mathf.Abs(x1 - x0), Mathf.Abs(y1 - y0));
+            for (int i = 0; i <= steps; i++)
+            {
+                float t = steps == 0 ? 0f : i / (float)steps;
+                int x = Mathf.RoundToInt(Mathf.Lerp(x0, x1, t));
+                int y = Mathf.RoundToInt(Mathf.Lerp(y0, y1, t));
+                DrawCircle(tex, x, y, radius, col);
+            }
+        }
+    }
+}

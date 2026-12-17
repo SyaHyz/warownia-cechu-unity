@@ -8,9 +8,9 @@ namespace WarowniaCechu.World
     {
         public Transform target;
         public float followSpeed = 6.0f;
-        public float minOrthoSize = 3.5f;
-        public float maxOrthoSize = 12.0f;
-        public float zoomStep = 1.15f;
+        public float minOrthoSize = 3.2f;
+        public float maxOrthoSize = 14.5f;
+        public float zoomStep = 1.25f;
 
         private Camera _cam;
         private bool _manualPan;

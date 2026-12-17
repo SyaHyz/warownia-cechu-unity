@@ -10,6 +10,7 @@ namespace WarowniaCechu.World
         public float moveSpeed = 3.8f;
         public float sprintMultiplier = 1.45f;
         public float interactDistance = 2.4f;
+        public float collisionRadius = 0.35f;
 
         private SpriteRenderer _sr;
         private Vector3? _targetPos;
@@ -204,13 +205,40 @@ namespace WarowniaCechu.World
 
         private void MoveClamped(Vector3 delta)
         {
-            Vector3 next = transform.position + delta;
-            float halfW = GameManager.WorldUnitsWidth * 0.485f;
-            float halfH = GameManager.WorldUnitsHeight * 0.475f;
-            next.x = Mathf.Clamp(next.x, -halfW, halfW);
-            next.y = Mathf.Clamp(next.y, -halfH, halfH);
-            next.z = 0f;
-            transform.position = next;
+            float halfW = GameManager.WorldUnitsWidth * 0.488f;
+            float halfH = GameManager.WorldUnitsHeight * 0.480f;
+
+            Vector3 cur = transform.position;
+            Vector3 tryFull = cur + delta;
+            tryFull.x = Mathf.Clamp(tryFull.x, -halfW, halfW);
+            tryFull.y = Mathf.Clamp(tryFull.y, -halfH, halfH);
+            tryFull.z = 0f;
+
+            if (!IsBlocked(tryFull))
+            {
+                transform.position = tryFull;
+                return;
+            }
+
+            // Smooth axis sliding along water/cliff edges
+            Vector3 tryX = new Vector3(tryFull.x, cur.y, 0f);
+            if (!IsBlocked(tryX))
+            {
+                transform.position = tryX;
+                return;
+            }
+
+            Vector3 tryY = new Vector3(cur.x, tryFull.y, 0f);
+            if (!IsBlocked(tryY))
+            {
+                transform.position = tryY;
+            }
+        }
+
+        private bool IsBlocked(Vector3 worldPos)
+        {
+            Collider2D hit = Physics2D.OverlapCircle(worldPos, collisionRadius);
+            return hit != null && !hit.isTrigger;
         }
 
         private LandmarkDef FindLandmarkNearPoint(Vector3 pos, float maxRadius)

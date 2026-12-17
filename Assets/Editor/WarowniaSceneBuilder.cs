@@ -75,7 +75,7 @@ namespace WarowniaCechu.Editor
             audioCtrl.musicVolume = 0.42f;
             systemsGo.AddComponent<TrailEncounterManager>();
 
-            // 2. Expanded 2x2 Painted Thronebreaker Overworld Map (53.76 x 30.24 world units = 4x area)
+            // 2. Unified Seamless 2x2 Painted Thronebreaker Overworld Map (53.76 x 30.24 world units = 4x area)
             GameObject mapRoot = new GameObject("OverworldMap");
             const float tileHalfW = 13.44f; // 26.88 / 2
             const float tileHalfH = 7.56f;  // 15.12 / 2
@@ -84,9 +84,15 @@ namespace WarowniaCechu.Editor
             CreateMapTile(mapRoot.transform, "Region_SW_Wetlands", mapSW != null ? mapSW : mapNW, new Vector3(-tileHalfW, -tileHalfH, 0f));
             CreateMapTile(mapRoot.transform, "Region_SE_Plains", mapSE != null ? mapSE : mapNW, new Vector3(tileHalfW, -tileHalfH, 0f));
 
-            // Soft painterly seam blend strips along X=0 and Y=0 borders
-            CreateSeamMistStrip(mapRoot.transform, "SeamBlend_Vertical", Vector3.zero, new Vector3(1.8f, GameManager.WorldUnitsHeight, 1f), true);
-            CreateSeamMistStrip(mapRoot.transform, "SeamBlend_Horizontal", Vector3.zero, new Vector3(GameManager.WorldUnitsWidth, 1.8f, 1f), false);
+            // 2b. World Collisions (outer map boundaries + deep water & sheer cliff impassable pockets)
+            GameObject colRoot = new GameObject("WorldCollisions");
+            CreateWorldBoundaryColliders(colRoot.transform);
+            // Deep open river bay water in SW (keeps harbor piers, lighthouse, and abbey walkable)
+            CreateObstacleBox(colRoot.transform, "Water_SW_NorthBay", 0.045f, 0.625f, 0.085f, 0.095f);
+            CreateObstacleBox(colRoot.transform, "Water_SW_DeepWest", 0.025f, 0.805f, 0.045f, 0.085f);
+            // Sheer mountain cliff faces (avoid blocking roads, mines, or castle bridge)
+            CreateObstacleBox(colRoot.transform, "Cliff_NW_MineWall", 0.445f, 0.340f, 0.065f, 0.032f);
+            CreateObstacleBox(colRoot.transform, "Cliff_NE_CastleCrag", 0.975f, 0.215f, 0.042f, 0.145f);
 
             // 3. Witcher Hero (starting in NW Dolina Jastrzebiej Woli)
             GameObject heroGo = new GameObject("WitcherHero");
@@ -194,50 +200,33 @@ namespace WarowniaCechu.Editor
             sr.sortingOrder = 0;
         }
 
-        private static void CreateSeamMistStrip(Transform parent, string name, Vector3 pos, Vector3 scale, bool vertical)
+        private static void CreateWorldBoundaryColliders(Transform parent)
         {
-            string texPath = vertical ? "Assets/Art/SeamBlendV.png" : "Assets/Art/SeamBlendH.png";
-            if (!File.Exists(texPath))
-            {
-                int w = vertical ? 64 : 4;
-                int h = vertical ? 4 : 64;
-                Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
-                for (int y = 0; y < h; y++)
-                {
-                    for (int x = 0; x < w; x++)
-                    {
-                        float u = vertical ? (x / (float)(w - 1)) : (y / (float)(h - 1));
-                        float bell = Mathf.Sin(u * Mathf.PI); // 0 at edges, 1 at center seam
-                        float alpha = bell * bell * 0.24f;
-                        tex.SetPixel(x, y, new Color(0.14f, 0.13f, 0.10f, alpha));
-                    }
-                }
-                tex.Apply();
-                File.WriteAllBytes(texPath, tex.EncodeToPNG());
-                Object.DestroyImmediate(tex);
-                AssetDatabase.ImportAsset(texPath, ImportAssetOptions.ForceUpdate);
-                TextureImporter imp = AssetImporter.GetAtPath(texPath) as TextureImporter;
-                if (imp != null)
-                {
-                    imp.textureType = TextureImporterType.Sprite;
-                    imp.spriteImportMode = SpriteImportMode.Single;
-                    imp.spritePixelsPerUnit = vertical ? 64f : 4f;
-                    imp.wrapMode = TextureWrapMode.Clamp;
-                    imp.SaveAndReimport();
-                }
-            }
+            float halfW = GameManager.WorldUnitsWidth * 0.5f;
+            float halfH = GameManager.WorldUnitsHeight * 0.5f;
+            const float thick = 1.5f;
 
-            Sprite sp = AssetDatabase.LoadAssetAtPath<Sprite>(texPath);
-            if (sp == null) return;
+            CreateRawBoxCollider(parent, "Bound_North", new Vector2(0f, halfH + thick * 0.5f), new Vector2(GameManager.WorldUnitsWidth + thick * 2f, thick));
+            CreateRawBoxCollider(parent, "Bound_South", new Vector2(0f, -halfH - thick * 0.5f), new Vector2(GameManager.WorldUnitsWidth + thick * 2f, thick));
+            CreateRawBoxCollider(parent, "Bound_West", new Vector2(-halfW - thick * 0.5f, 0f), new Vector2(thick, GameManager.WorldUnitsHeight + thick * 2f));
+            CreateRawBoxCollider(parent, "Bound_East", new Vector2(halfW + thick * 0.5f, 0f), new Vector2(thick, GameManager.WorldUnitsHeight + thick * 2f));
+        }
+
+        private static void CreateObstacleBox(Transform parent, string name, float normCenterX, float normCenterY, float normW, float normH)
+        {
+            Vector3 center = GameManager.NormToWorld(normCenterX, normCenterY);
+            Vector2 size = new Vector2(normW * GameManager.WorldUnitsWidth, normH * GameManager.WorldUnitsHeight);
+            CreateRawBoxCollider(parent, name, center, size);
+        }
+
+        private static void CreateRawBoxCollider(Transform parent, string name, Vector2 pos, Vector2 size)
+        {
             GameObject go = new GameObject(name);
             go.transform.SetParent(parent, false);
-            go.transform.position = pos;
-            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = sp;
-            sr.drawMode = SpriteDrawMode.Simple;
-            sr.sortingOrder = 1;
-            Vector2 sz = sp.bounds.size;
-            go.transform.localScale = new Vector3(scale.x / Mathf.Max(0.001f, sz.x), scale.y / Mathf.Max(0.001f, sz.y), 1f);
+            go.transform.position = new Vector3(pos.x, pos.y, 0f);
+            BoxCollider2D bc = go.AddComponent<BoxCollider2D>();
+            bc.size = size;
+            bc.isTrigger = false;
         }
 
         private static void ConfigureSpriteImporter(string assetPath, float pixelsPerUnit, bool clampEdges)

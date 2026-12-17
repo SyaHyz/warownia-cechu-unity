@@ -912,6 +912,14 @@ namespace WarowniaCechu.UI
             RectTransform rt = go.GetComponent<RectTransform>();
             rt.anchorMin = anchorMin;
             rt.anchorMax = anchorMax;
+            if (Mathf.Approximately(anchorMin.x, anchorMax.x) && offsetMin.x > offsetMax.x)
+            {
+                float tmp = offsetMin.x; offsetMin.x = offsetMax.x; offsetMax.x = tmp;
+            }
+            if (Mathf.Approximately(anchorMin.y, anchorMax.y) && offsetMin.y > offsetMax.y)
+            {
+                float tmp = offsetMin.y; offsetMin.y = offsetMax.y; offsetMax.y = tmp;
+            }
             rt.offsetMin = offsetMin;
             rt.offsetMax = offsetMax;
             go.GetComponent<Image>().color = color;

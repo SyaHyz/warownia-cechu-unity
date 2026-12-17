@@ -4,259 +4,183 @@ using WarowniaCechu.Core;
 
 namespace WarowniaCechu.World
 {
+    /// <summary>
+    /// Physics2D-driven Hero controller with WASD + LPM click-to-walk, Sprint (Shift),
+    /// smooth wall/water/building collision via Rigidbody2D + foot CircleCollider2D,
+    /// and dynamic Y-axis depth sorting (YSortRenderer) so the hero hides behind buildings and trees.
+    /// </summary>
     [RequireComponent(typeof(SpriteRenderer))]
+    [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(CircleCollider2D))]
+    [RequireComponent(typeof(YSortRenderer))]
     public class HeroController : MonoBehaviour
     {
-        public float moveSpeed = 3.8f;
+        public float moveSpeed = 3.2f;
         public float sprintMultiplier = 1.45f;
-        public float interactDistance = 2.4f;
-        public float collisionRadius = 0.35f;
 
         private SpriteRenderer _sr;
-        private Vector3? _targetPos;
-        private LandmarkDef _pendingLandmark;
-        private float _walkTimer;
-        private string _lastGuildApplied = "";
+        private Rigidbody2D _rb;
+        private YSortRenderer _ySort;
 
-        public LandmarkDef NearestLandmark { get; private set; }
+        private Vector2 _moveDir;
+        private Vector2? _clickTarget;
+        private float _stuckTimer;
+        private Vector2 _lastFixedPos;
+        private float _walkTimer;
 
         private void Awake()
         {
             _sr = GetComponent<SpriteRenderer>();
-            _sr.sortingOrder = 20;
+            _rb = GetComponent<Rigidbody2D>();
+            _ySort = GetComponent<YSortRenderer>();
+
+            _rb.bodyType = RigidbodyType2D.Dynamic;
+            _rb.gravityScale = 0f;
+            _rb.freezeRotation = true;
+            _rb.linearDamping = 0f;
+            _rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            _rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+
+            CircleCollider2D footCol = GetComponent<CircleCollider2D>();
+            footCol.radius = 0.20f;
+            footCol.offset = new Vector2(0f, -0.06f);
+
+            _ySort.isDynamic = true;
+            _ySort.ySortOffset = -0.06f;
+
+            // Default placeholder sprite (will be replaced by custom animated character in Point 2)
+            _sr.sprite = ProceduralSprites.CreateWitcherSprite(
+                new Color(0.17f, 0.31f, 0.22f, 1f),
+                new Color(0.86f, 0.69f, 0.34f, 1f)
+            );
         }
 
         private void Start()
         {
             SyncPositionFromState();
-            RefreshHeroVisual();
-            if (GameManager.Instance != null)
-            {
-                GameManager.Instance.OnStateChanged += RefreshHeroVisual;
-            }
-        }
-
-        private void OnDestroy()
-        {
-            if (GameManager.Instance != null)
-            {
-                GameManager.Instance.OnStateChanged -= RefreshHeroVisual;
-            }
+            _lastFixedPos = _rb.position;
         }
 
         public void SyncPositionFromState()
         {
             if (GameManager.Instance?.State == null) return;
-            transform.position = GameManager.NormToWorld(
-                GameManager.Instance.State.heroNormX,
-                GameManager.Instance.State.heroNormY
-            );
-            _targetPos = null;
-            _pendingLandmark = null;
-        }
-
-        public void WalkToLandmark(LandmarkDef lm)
-        {
-            if (lm == null) return;
-            Vector3 dest = GameManager.NormToWorld(lm.x, Mathf.Min(0.96f, lm.y + 0.015f));
-            _targetPos = dest;
-            _pendingLandmark = lm;
-        }
-
-        public void WalkToNorm(float nx, float ny)
-        {
-            _pendingLandmark = null;
-            _targetPos = GameManager.NormToWorld(Mathf.Clamp(nx, 0.02f, 0.98f), Mathf.Clamp(ny, 0.03f, 0.97f));
-            CameraFollow2D cam = FindAnyObjectByType<CameraFollow2D>();
-            if (cam != null) cam.FocusOnTarget();
-        }
-
-        private void RefreshHeroVisual()
-        {
-            if (GameManager.Instance?.State == null) return;
-            string g = GameManager.Instance.State.startingGuild;
-            if (g == _lastGuildApplied && _sr.sprite != null) return;
-            _lastGuildApplied = g;
-
-            Color cloak = g switch
-            {
-                "smithy" => new Color(0.37f, 0.17f, 0.14f, 1f),
-                "faith" => new Color(0.14f, 0.24f, 0.34f, 1f),
-                _ => new Color(0.17f, 0.31f, 0.22f, 1f)
-            };
-            Color trim = g == "faith"
-                ? new Color(0.56f, 0.80f, 0.94f, 1f)
-                : new Color(0.86f, 0.69f, 0.34f, 1f);
-
-            _sr.sprite = ProceduralSprites.CreateWitcherSprite(cloak, trim);
+            Vector2 pos = new Vector2(GameManager.Instance.State.heroWorldX, GameManager.Instance.State.heroWorldY);
+            transform.position = new Vector3(pos.x, pos.y, 0f);
+            if (_rb != null) _rb.position = pos;
+            _clickTarget = null;
+            _ySort?.ApplySortOrder();
         }
 
         private void Update()
         {
             GameManager gm = GameManager.Instance;
-            if (gm == null || gm.State == null || !gm.State.started) return;
+            if (gm == null || gm.State == null) return;
 
             if (gm.IsModalOpen)
             {
-                _targetPos = null;
+                _moveDir = Vector2.zero;
+                _clickTarget = null;
                 return;
             }
 
-            // 1. Handle click-to-walk on the map
+            // Click-to-walk on the map
             if (Input.GetMouseButtonDown(0))
             {
                 bool overUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
                 if (!overUi && Camera.main != null)
                 {
                     Vector3 worldClick = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-                    worldClick.z = 0f;
-
-                    LandmarkDef clickedLm = FindLandmarkNearPoint(worldClick, 1.35f);
-                    if (clickedLm != null)
-                    {
-                        float dist = Vector2.Distance(transform.position, GameManager.NormToWorld(clickedLm.x, clickedLm.y));
-                        if (dist <= interactDistance)
-                        {
-                            gm.RequestOpenLandmark(clickedLm);
-                        }
-                        else
-                        {
-                            WalkToLandmark(clickedLm);
-                        }
-                    }
-                    else
-                    {
-                        _pendingLandmark = null;
-                        Vector2 norm = GameManager.WorldToNorm(worldClick);
-                        _targetPos = GameManager.NormToWorld(norm.x, norm.y);
-                    }
+                    _clickTarget = new Vector2(worldClick.x, worldClick.y);
+                    _stuckTimer = 0f;
                 }
             }
 
-            // 2. WASD / Arrow movement (hold Shift to sprint)
+            // WASD / Arrow keys override click-to-walk
             float ix = Input.GetAxisRaw("Horizontal");
             float iy = Input.GetAxisRaw("Vertical");
-            bool sprinting = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-            float currentSpeed = sprinting ? moveSpeed * sprintMultiplier : moveSpeed;
-            bool moving = false;
-
             if (Mathf.Abs(ix) > 0.05f || Mathf.Abs(iy) > 0.05f)
             {
-                _targetPos = null;
-                _pendingLandmark = null;
-                Vector3 dir = new Vector3(ix, iy, 0f).normalized;
-                MoveClamped(dir * currentSpeed * Time.deltaTime);
-                if (ix < -0.05f) _sr.flipX = true;
-                else if (ix > 0.05f) _sr.flipX = false;
-                moving = true;
+                _clickTarget = null;
+                _moveDir = new Vector2(ix, iy).normalized;
             }
-            else if (_targetPos.HasValue)
+            else if (_clickTarget.HasValue)
             {
-                Vector3 delta = _targetPos.Value - transform.position;
-                delta.z = 0f;
-                float dist = delta.magnitude;
-                if (dist <= 0.14f)
+                Vector2 delta = _clickTarget.Value - _rb.position;
+                if (delta.magnitude <= 0.14f)
                 {
-                    transform.position = _targetPos.Value;
-                    _targetPos = null;
+                    _clickTarget = null;
+                    _moveDir = Vector2.zero;
                 }
                 else
                 {
-                    Vector3 step = delta.normalized * Mathf.Min(dist, currentSpeed * Time.deltaTime);
-                    MoveClamped(step);
-                    if (delta.x < -0.05f) _sr.flipX = true;
-                    else if (delta.x > 0.05f) _sr.flipX = false;
-                    moving = true;
+                    _moveDir = delta.normalized;
                 }
             }
+            else
+            {
+                _moveDir = Vector2.zero;
+            }
 
-            // Walking bob & footsteps SFX
+            // Facing & walk bob
+            bool moving = _moveDir.sqrMagnitude > 0.01f;
             if (moving)
             {
-                _walkTimer += Time.deltaTime * (sprinting ? 15f : 11f);
-                float bob = Mathf.Abs(Mathf.Sin(_walkTimer)) * 0.08f;
-                transform.localScale = new Vector3(1f, 1f + bob * 0.45f, 1f);
-                ProceduralAudio.Instance?.PlayStep();
+                if (_moveDir.x < -0.05f) _sr.flipX = true;
+                else if (_moveDir.x > 0.05f) _sr.flipX = false;
 
-                Vector2 norm = GameManager.WorldToNorm(transform.position);
-                gm.State.heroNormX = norm.x;
-                gm.State.heroNormY = norm.y;
-                gm.CheckRegionDiscovery(norm.x, norm.y);
+                bool sprinting = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+                _walkTimer += Time.deltaTime * (sprinting ? 14f : 10f);
+                float bob = Mathf.Abs(Mathf.Sin(_walkTimer)) * 0.07f;
+                transform.localScale = new Vector3(1f, 1f + bob * 0.4f, 1f);
+                ProceduralAudio.Instance?.PlayStep();
             }
             else
             {
                 transform.localScale = Vector3.one;
             }
-
-            // 3. Nearest landmark check & E hotkey
-            NearestLandmark = FindLandmarkNearPoint(transform.position, interactDistance);
-            if (_pendingLandmark != null && NearestLandmark != null && NearestLandmark.id == _pendingLandmark.id)
-            {
-                LandmarkDef toOpen = _pendingLandmark;
-                _pendingLandmark = null;
-                _targetPos = null;
-                gm.RequestOpenLandmark(toOpen);
-            }
-            else if (NearestLandmark != null && (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return)))
-            {
-                gm.RequestOpenLandmark(NearestLandmark);
-            }
         }
 
-        private void MoveClamped(Vector3 delta)
+        private void FixedUpdate()
         {
-            float halfW = GameManager.WorldUnitsWidth * 0.488f;
-            float halfH = GameManager.WorldUnitsHeight * 0.480f;
+            if (_rb == null) return;
 
-            Vector3 cur = transform.position;
-            Vector3 tryFull = cur + delta;
-            tryFull.x = Mathf.Clamp(tryFull.x, -halfW, halfW);
-            tryFull.y = Mathf.Clamp(tryFull.y, -halfH, halfH);
-            tryFull.z = 0f;
-
-            if (!IsBlocked(tryFull))
+            if (GameManager.Instance != null && GameManager.Instance.IsModalOpen)
             {
-                transform.position = tryFull;
+                _rb.linearVelocity = Vector2.zero;
                 return;
             }
 
-            // Smooth axis sliding along water/cliff edges
-            Vector3 tryX = new Vector3(tryFull.x, cur.y, 0f);
-            if (!IsBlocked(tryX))
-            {
-                transform.position = tryX;
-                return;
-            }
+            bool sprinting = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+            float speed = sprinting ? moveSpeed * sprintMultiplier : moveSpeed;
+            _rb.linearVelocity = _moveDir * speed;
 
-            Vector3 tryY = new Vector3(cur.x, tryFull.y, 0f);
-            if (!IsBlocked(tryY))
+            // Cancel click-to-walk if physically blocked by a wall/river/building
+            if (_clickTarget.HasValue)
             {
-                transform.position = tryY;
-            }
-        }
-
-        private bool IsBlocked(Vector3 worldPos)
-        {
-            Collider2D hit = Physics2D.OverlapCircle(worldPos, collisionRadius);
-            return hit != null && !hit.isTrigger;
-        }
-
-        private LandmarkDef FindLandmarkNearPoint(Vector3 pos, float maxRadius)
-        {
-            GameManager gm = GameManager.Instance;
-            if (gm?.Data == null) return null;
-            LandmarkDef best = null;
-            float bestDist = maxRadius;
-            foreach (LandmarkDef lm in gm.Data.landmarks)
-            {
-                float d = Vector2.Distance(pos, GameManager.NormToWorld(lm.x, lm.y));
-                if (d < bestDist)
+                float moved = Vector2.Distance(_rb.position, _lastFixedPos);
+                if (moved < 0.008f)
                 {
-                    bestDist = d;
-                    best = lm;
+                    _stuckTimer += Time.fixedDeltaTime;
+                    if (_stuckTimer > 0.25f)
+                    {
+                        _clickTarget = null;
+                        _moveDir = Vector2.zero;
+                        _rb.linearVelocity = Vector2.zero;
+                    }
+                }
+                else
+                {
+                    _stuckTimer = 0f;
                 }
             }
-            return best;
+
+            _lastFixedPos = _rb.position;
+
+            if (GameManager.Instance?.State != null)
+            {
+                GameManager.Instance.State.heroWorldX = _rb.position.x;
+                GameManager.Instance.State.heroWorldY = _rb.position.y;
+            }
         }
     }
 }

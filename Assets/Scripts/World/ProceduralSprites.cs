@@ -195,6 +195,89 @@ namespace WarowniaCechu.World
             return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 64f);
         }
 
+        public static Sprite CreateCoinIcon()
+        {
+            const int s = 48;
+            Texture2D tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+            Color clear = new Color(0, 0, 0, 0);
+            Color ink = new Color(0.12f, 0.08f, 0.04f, 1f);
+            Color goldDark = new Color(0.72f, 0.50f, 0.14f, 1f);
+            Color goldMid = new Color(0.95f, 0.76f, 0.28f, 1f);
+            Color goldHi = new Color(1.0f, 0.92f, 0.58f, 1f);
+            for (int y = 0; y < s; y++) for (int x = 0; x < s; x++) tex.SetPixel(x, y, clear);
+
+            DrawCircle(tex, 24, 24, 20, ink);
+            DrawCircle(tex, 24, 24, 17, goldDark);
+            DrawCircle(tex, 23, 25, 14, goldMid);
+            DrawCircle(tex, 22, 26, 9, goldHi);
+            DrawCircle(tex, 24, 24, 6, goldDark);
+            DrawRect(tex, 22, 19, 4, 10, goldHi, goldHi);
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 48f);
+        }
+
+        public static Sprite CreateWoodIcon()
+        {
+            const int s = 48;
+            Texture2D tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+            Color clear = new Color(0, 0, 0, 0);
+            Color ink = new Color(0.11f, 0.07f, 0.04f, 1f);
+            Color bark = new Color(0.42f, 0.25f, 0.13f, 1f);
+            Color barkHi = new Color(0.56f, 0.36f, 0.20f, 1f);
+            Color cut = new Color(0.84f, 0.68f, 0.44f, 1f);
+            for (int y = 0; y < s; y++) for (int x = 0; x < s; x++) tex.SetPixel(x, y, clear);
+
+            // Stacked timber logs
+            DrawLine(tex, 10, 16, 36, 16, 8, ink);
+            DrawLine(tex, 10, 16, 36, 16, 6, bark);
+            DrawLine(tex, 12, 18, 34, 18, 2, barkHi);
+            DrawCircle(tex, 10, 16, 6, ink);
+            DrawCircle(tex, 10, 16, 4, cut);
+
+            DrawLine(tex, 14, 30, 38, 30, 8, ink);
+            DrawLine(tex, 14, 30, 38, 30, 6, bark);
+            DrawLine(tex, 16, 32, 36, 32, 2, barkHi);
+            DrawCircle(tex, 14, 30, 6, ink);
+            DrawCircle(tex, 14, 30, 4, cut);
+
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 48f);
+        }
+
+        public static Sprite CreateWheatIcon()
+        {
+            const int s = 48;
+            Texture2D tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+            Color clear = new Color(0, 0, 0, 0);
+            Color ink = new Color(0.14f, 0.09f, 0.04f, 1f);
+            Color stalk = new Color(0.76f, 0.56f, 0.18f, 1f);
+            Color grain = new Color(0.96f, 0.80f, 0.30f, 1f);
+            Color tie = new Color(0.58f, 0.22f, 0.14f, 1f);
+            for (int y = 0; y < s; y++) for (int x = 0; x < s; x++) tex.SetPixel(x, y, clear);
+
+            // Three wheat stalks bundled
+            DrawLine(tex, 24, 8, 24, 39, 3, ink);
+            DrawLine(tex, 24, 8, 24, 39, 1, stalk);
+            DrawLine(tex, 18, 10, 14, 34, 3, ink);
+            DrawLine(tex, 18, 10, 14, 34, 1, stalk);
+            DrawLine(tex, 30, 10, 34, 34, 3, ink);
+            DrawLine(tex, 30, 10, 34, 34, 1, stalk);
+
+            // Golden wheat heads
+            DrawEllipse(tex, 24, 36, 5, 8, ink);
+            DrawEllipse(tex, 24, 36, 3, 6, grain);
+            DrawEllipse(tex, 14, 32, 4, 7, ink);
+            DrawEllipse(tex, 14, 32, 2, 5, grain);
+            DrawEllipse(tex, 34, 32, 4, 7, ink);
+            DrawEllipse(tex, 34, 32, 2, 5, grain);
+
+            // Red twine band
+            DrawRect(tex, 16, 17, 16, 5, tie, ink);
+
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 48f);
+        }
+
         public static Sprite CreateSoftGlowSprite()
         {
             const int s = 64;

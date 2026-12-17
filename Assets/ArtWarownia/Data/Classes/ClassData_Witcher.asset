@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e967d82328968b948836ce24ffecce43, type: 3}
+  m_Name: ClassData_Witcher
+  m_EditorClassIdentifier: Assembly-CSharp::WarowniaCechu.TestWioska.HeroClassData
+  classId: 0
+  displayName: "Wied\u017Amin"
+  factionName: "Szko\u0142a Wilka"
+  primaryColor: {r: 0.54509807, g: 0.11764706, b: 0.11764706, a: 1}
+  highlightColor: {r: 0.8392157, g: 0.27058825, b: 0.21960784, a: 1}
+  settlementLightColor: {r: 1, g: 0.56, b: 0.24, a: 1}
+  stats:
+  - statName: "Walka wr\u0119cz"
+    value: 5
+  - statName: Znaki
+    value: 4
+  - statName: Alchemia
+    value: 4
+  - statName: Przetrwanie
+    value: 3
+  traitTitle: "Pogromca Potwor\xF3w"
+  traitSummary: "+Obra\u017Cenia przeciw potworom, eliksiry i premie do walki w nocy"
+  description: "Kieruj wied\u017Ami\u0144skim rzemios\u0142em. Zwi\u0119ksza skuteczno\u015B\u0107 walki w nocy, pozwala warzy\u0107 eliksiry, regenerowa\u0107 zdrowie oraz odpiera\u0107 najazdy potwor\xF3w na osad\u0119."
+  settlementStyleName: Warsztat Cechu
+  settlementStyleSubtitle: Czerwone dachy, sztandary z wilkiem i warzelnia
+  startingEquipment:
+  - itemName: 'Srebrny
+
+      miecz'
+    icon: {fileID: 21300000, guid: a788f5b0cb68e8d49a71558ca1bc0c0f, type: 3}
+  - itemName: "Eliksir\nJask\xF3\u0142ka"
+    icon: {fileID: 21300000, guid: 4b987b1f8d9e34e40a921856512b7103, type: 3}
+  - itemName: Petardy
+    icon: {fileID: 21300000, guid: 910e180c304fee24eaf79267487bdc4e, type: 3}
+  - itemName: 'Znak
+
+      Igni'
+    icon: {fileID: 21300000, guid: fb44d14e26caa3e488a60ec1cfc5202f, type: 3}
+  moveSpeedMultiplier: 1.05
+  chopSpeedMultiplier: 1.15
+  interactRadiusBonus: 0.15
+  portraitSprite: {fileID: 21300000, guid: 596d6c37622a6fc4190fd57b6889e1b2, type: 3}
+  crestSprite: {fileID: 21300000, guid: 687f4a324caa6574bb55a498ade2a48b, type: 3}
+  settlementBannerSprite: {fileID: 21300000, guid: 3accf9540b6e5b94cb789bf7593e1990, type: 3}
+  completedHouseSprite: {fileID: 21300000, guid: 4831030112a42f3409c484cdba8a8dea, type: 3}
+  idleAxeFrames:
+  - {fileID: 1396784825, guid: 34e81b18d5ef0f4439d7fa7eba5184e1, type: 3}
+  - {fileID: 435762584, guid: 34e81b18d5ef0f4439d7fa7eba5184e1, type: 3}
+  - {fileID: 2060976904, guid: 34e81b18d5ef0f4439d7fa7eba5184e1, type: 3}
+  - {fileID: 247948642, guid: 34e81b18d5ef0f4439d7fa7eba5184e1, type: 3}
+  - {fileID: 425335730, guid: 34e81b18d5ef0f4439d7fa7eba5184e1, type: 3}
+  - {fileID: -1627212911, guid: 34e81b18d5ef0f4439d7fa7eba5184e1, type: 3}
+  - {fileID: -1135833659, guid: 34e81b18d5ef0f4439d7fa7eba5184e1, type: 3}
+  - {fileID: -1650232557, guid: 34e81b18d5ef0f4439d7fa7eba5184e1, type: 3}
+  runAxeFrames:
+  - {fileID: -1462430237, guid: 0b6ef473b2e94e2458756249b242ca1d, type: 3}
+  - {fileID: 659906313, guid: 0b6ef473b2e94e2458756249b242ca1d, type: 3}
+  - {fileID: 727468415, guid: 0b6ef473b2e94e2458756249b242ca1d, type: 3}
+  - {fileID: 262072581, guid: 0b6ef473b2e94e2458756249b242ca1d, type: 3}
+  - {fileID: -1147691502, guid: 0b6ef473b2e94e2458756249b242ca1d, type: 3}
+  - {fileID: 915003741, guid: 0b6ef473b2e94e2458756249b242ca1d, type: 3}
+  chopAxeFrames:
+  - {fileID: -746903322, guid: fd414e9b4d9bdae4f964cd6eb9b52380, type: 3}
+  - {fileID: 1436982304, guid: fd414e9b4d9bdae4f964cd6eb9b52380, type: 3}
+  - {fileID: -314584451, guid: fd414e9b4d9bdae4f964cd6eb9b52380, type: 3}
+  - {fileID: -633397766, guid: fd414e9b4d9bdae4f964cd6eb9b52380, type: 3}
+  - {fileID: -794620773, guid: fd414e9b4d9bdae4f964cd6eb9b52380, type: 3}
+  - {fileID: 1414497193, guid: fd414e9b4d9bdae4f964cd6eb9b52380, type: 3}
+  hammerFrames:
+  - {fileID: 1496922736, guid: bfbae4e08e1923a4fbdf225f685277d4, type: 3}
+  - {fileID: -814352484, guid: bfbae4e08e1923a4fbdf225f685277d4, type: 3}
+  - {fileID: 601221862, guid: bfbae4e08e1923a4fbdf225f685277d4, type: 3}
+  idleWoodFrames:
+  - {fileID: -754898875, guid: 75c3cabc240579e4992c68ece775d756, type: 3}
+  - {fileID: 1608478489, guid: 75c3cabc240579e4992c68ece775d756, type: 3}
+  - {fileID: 1145949379, guid: 75c3cabc240579e4992c68ece775d756, type: 3}
+  - {fileID: -829527327, guid: 75c3cabc240579e4992c68ece775d756, type: 3}
+  - {fileID: 1136902560, guid: 75c3cabc240579e4992c68ece775d756, type: 3}
+  - {fileID: 1477511890, guid: 75c3cabc240579e4992c68ece775d756, type: 3}
+  - {fileID: -979879028, guid: 75c3cabc240579e4992c68ece775d756, type: 3}
+  - {fileID: -1744792088, guid: 75c3cabc240579e4992c68ece775d756, type: 3}
+  runWoodFrames:
+  - {fileID: 640034173, guid: 66aac20e5888d0049b8342cd9ffb3ee7, type: 3}
+  - {fileID: -928880370, guid: 66aac20e5888d0049b8342cd9ffb3ee7, type: 3}
+  - {fileID: -233253374, guid: 66aac20e5888d0049b8342cd9ffb3ee7, type: 3}
+  - {fileID: -1093032983, guid: 66aac20e5888d0049b8342cd9ffb3ee7, type: 3}
+  - {fileID: -1713833898, guid: 66aac20e5888d0049b8342cd9ffb3ee7, type: 3}
+  - {fileID: 772558470, guid: 66aac20e5888d0049b8342cd9ffb3ee7, type: 3}

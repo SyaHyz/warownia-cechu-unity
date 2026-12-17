@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e967d82328968b948836ce24ffecce43, type: 3}
+  m_Name: ClassData_Scout
+  m_EditorClassIdentifier: Assembly-CSharp::WarowniaCechu.TestWioska.HeroClassData
+  classId: 2
+  displayName: Zwiadowca
+  factionName: Scoia'tael
+  primaryColor: {r: 0.11764706, g: 0.27450982, b: 0.1254902, a: 1}
+  highlightColor: {r: 0.29411766, g: 0.6117647, b: 0.3019608, a: 1}
+  settlementLightColor: {r: 0.6, g: 0.94, b: 0.5, a: 1}
+  stats:
+  - statName: "\u0141ucznictwo"
+    value: 5
+  - statName: "Mobilno\u015B\u0107"
+    value: 5
+  - statName: Przetrwanie
+    value: 4
+  - statName: "Pu\u0142apki"
+    value: 4
+  traitTitle: "Le\u015Bny Kamufla\u017C"
+  traitSummary: "+Zbiory drewna i zi\xF3\u0142, skradanie oraz szybkie pu\u0142apki"
+  description: "Mistrz le\u015Bnych szlak\xF3w i zasadzek. Przyspiesza poruszanie si\u0119 po puszczy, zwi\u0119ksza wydajno\u015B\u0107 zbior\xF3w drewna i zi\xF3\u0142 oraz maskuje osad\u0119 w g\u0119stwinie."
+  settlementStyleName: "Ob\xF3z Zwiadowc\xF3w"
+  settlementStyleSubtitle: "Zielone dachy z mchu, pn\u0105cza i trofea"
+  startingEquipment:
+  - itemName: "\u0141uk\nrefleksyjny"
+    icon: {fileID: 21300000, guid: a83e43c00daaab04cb6013e7a0bbb2a5, type: 3}
+  - itemName: "Strza\u0142y\nmy\u015Bliw."
+    icon: {fileID: 21300000, guid: 01c76e022fcc389409417281defc113c, type: 3}
+  - itemName: "Sid\u0142a /\nPu\u0142apka"
+    icon: {fileID: 21300000, guid: 5542f05e4afce134ab01357098be811b, type: 3}
+  - itemName: "Zio\u0142a\nlecznicze"
+    icon: {fileID: 21300000, guid: d417d1564e9bfc941b0ce5fb4090851f, type: 3}
+  moveSpeedMultiplier: 1.16
+  chopSpeedMultiplier: 1.15
+  interactRadiusBonus: 0.25
+  portraitSprite: {fileID: 21300000, guid: 5b2f6f5ed3275c84292fee0183e35b31, type: 3}
+  crestSprite: {fileID: 21300000, guid: 05e46dd0b2b751a44944b306bfa31fa9, type: 3}
+  settlementBannerSprite: {fileID: 21300000, guid: 95bbf5d47317d314fa4329f184fb261a, type: 3}
+  completedHouseSprite: {fileID: 21300000, guid: d4bd08c55e8c9724e908a329f187fe56, type: 3}
+  idleAxeFrames:
+  - {fileID: 502679763, guid: 87341664aa458814b9f1bdbd7729aafe, type: 3}
+  - {fileID: 1139686296, guid: 87341664aa458814b9f1bdbd7729aafe, type: 3}
+  - {fileID: -2133701846, guid: 87341664aa458814b9f1bdbd7729aafe, type: 3}
+  - {fileID: -1240974912, guid: 87341664aa458814b9f1bdbd7729aafe, type: 3}
+  - {fileID: -2100970218, guid: 87341664aa458814b9f1bdbd7729aafe, type: 3}
+  - {fileID: 123536935, guid: 87341664aa458814b9f1bdbd7729aafe, type: 3}
+  - {fileID: 1801453764, guid: 87341664aa458814b9f1bdbd7729aafe, type: 3}
+  - {fileID: 161277195, guid: 87341664aa458814b9f1bdbd7729aafe, type: 3}
+  runAxeFrames:
+  - {fileID: -1226555355, guid: 315fbef4c90260c45a54ae86b2fefd8f, type: 3}
+  - {fileID: 2108573953, guid: 315fbef4c90260c45a54ae86b2fefd8f, type: 3}
+  - {fileID: 333431284, guid: 315fbef4c90260c45a54ae86b2fefd8f, type: 3}
+  - {fileID: 2086461967, guid: 315fbef4c90260c45a54ae86b2fefd8f, type: 3}
+  - {fileID: -499086871, guid: 315fbef4c90260c45a54ae86b2fefd8f, type: 3}
+  - {fileID: 1143628909, guid: 315fbef4c90260c45a54ae86b2fefd8f, type: 3}
+  chopAxeFrames:
+  - {fileID: 1373916838, guid: 075bef38753880c45b698c3e3311e335, type: 3}
+  - {fileID: -1209216289, guid: 075bef38753880c45b698c3e3311e335, type: 3}
+  - {fileID: 1043137252, guid: 075bef38753880c45b698c3e3311e335, type: 3}
+  - {fileID: -623106807, guid: 075bef38753880c45b698c3e3311e335, type: 3}
+  - {fileID: -2042176845, guid: 075bef38753880c45b698c3e3311e335, type: 3}
+  - {fileID: -1259687701, guid: 075bef38753880c45b698c3e3311e335, type: 3}
+  hammerFrames:
+  - {fileID: 442281736, guid: e658cfad6dbda184b8924da4ee797d17, type: 3}
+  - {fileID: 1233722569, guid: e658cfad6dbda184b8924da4ee797d17, type: 3}
+  - {fileID: 651781602, guid: e658cfad6dbda184b8924da4ee797d17, type: 3}
+  idleWoodFrames:
+  - {fileID: 1459133642, guid: b8028642914fa48438aba99da3814b66, type: 3}
+  - {fileID: 1710962395, guid: b8028642914fa48438aba99da3814b66, type: 3}
+  - {fileID: -1767945496, guid: b8028642914fa48438aba99da3814b66, type: 3}
+  - {fileID: 1238100499, guid: b8028642914fa48438aba99da3814b66, type: 3}
+  - {fileID: -185160904, guid: b8028642914fa48438aba99da3814b66, type: 3}
+  - {fileID: 1029073429, guid: b8028642914fa48438aba99da3814b66, type: 3}
+  - {fileID: -1457660885, guid: b8028642914fa48438aba99da3814b66, type: 3}
+  - {fileID: 1426026222, guid: b8028642914fa48438aba99da3814b66, type: 3}
+  runWoodFrames:
+  - {fileID: 362394875, guid: 092e0d8f3a95a174cacd121fd91fff57, type: 3}
+  - {fileID: -806182174, guid: 092e0d8f3a95a174cacd121fd91fff57, type: 3}
+  - {fileID: -1718736052, guid: 092e0d8f3a95a174cacd121fd91fff57, type: 3}
+  - {fileID: -599262341, guid: 092e0d8f3a95a174cacd121fd91fff57, type: 3}
+  - {fileID: 1965107013, guid: 092e0d8f3a95a174cacd121fd91fff57, type: 3}
+  - {fileID: 434604485, guid: 092e0d8f3a95a174cacd121fd91fff57, type: 3}

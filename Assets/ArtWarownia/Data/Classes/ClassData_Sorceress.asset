@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e967d82328968b948836ce24ffecce43, type: 3}
+  m_Name: ClassData_Sorceress
+  m_EditorClassIdentifier: Assembly-CSharp::WarowniaCechu.TestWioska.HeroClassData
+  classId: 1
+  displayName: Czarodziejka
+  factionName: "Lo\u017Ca Czarodziejek"
+  primaryColor: {r: 0.2901961, g: 0.08235294, b: 0.29411766, a: 1}
+  highlightColor: {r: 0.65882355, g: 0.2901961, b: 0.76862746, a: 1}
+  settlementLightColor: {r: 0.76, g: 0.42, b: 1, a: 1}
+  stats:
+  - statName: Magia
+    value: 5
+  - statName: Badania
+    value: 5
+  - statName: Alchemia
+    value: 4
+  - statName: Obrona
+    value: 2
+  traitTitle: Arkanum Magii
+  traitSummary: "Leczenie, portale, szybsze badania i zakl\u0119cia obszarowe"
+  description: "Opanuj tajemne arkanum Lo\u017Cy. Zapewnia szybsze badania technologiczne, magiczne kapliczki, zakl\u0119cia ochronne oraz pot\u0119\u017Cn\u0105 moc wsparcia osady."
+  settlementStyleName: "Wie\u017Ca & Pracownia"
+  settlementStyleSubtitle: "Fioletowe dachy, kapliczki i kryszta\u0142y"
+  startingEquipment:
+  - itemName: 'Kostur
+
+      Amulet'
+    icon: {fileID: 21300000, guid: f66df03ea34d1d142bb4fbd5663b2d2c, type: 3}
+  - itemName: 'Eliksir
+
+      many'
+    icon: {fileID: 21300000, guid: 8b5c0deb5f8787b4a8284813d5cb07e9, type: 3}
+  - itemName: "Magiczny\nzw\xF3j"
+    icon: {fileID: 21300000, guid: 58d142a2d41f92c43a5a1bf3f460cff7, type: 3}
+  - itemName: "Kamie\u0144\nruniczny"
+    icon: {fileID: 21300000, guid: 59289cd8c57486d4dabe6570dbf1bc1f, type: 3}
+  moveSpeedMultiplier: 1
+  chopSpeedMultiplier: 1
+  interactRadiusBonus: 0.5
+  portraitSprite: {fileID: 21300000, guid: 765cdbf0d7e7a474089ea1227442b000, type: 3}
+  crestSprite: {fileID: 21300000, guid: ed3381be290d59742b5148716a4d1ec9, type: 3}
+  settlementBannerSprite: {fileID: 21300000, guid: 4b69fc3e2e5b9a94c98ba6f5ab99e25f, type: 3}
+  completedHouseSprite: {fileID: 21300000, guid: a97d9899e263ab443b0bf7b0cd8cabc7, type: 3}
+  idleAxeFrames:
+  - {fileID: 282953214, guid: 23a0303bd5c39414899cf823dd2a38fe, type: 3}
+  - {fileID: 1149383929, guid: 23a0303bd5c39414899cf823dd2a38fe, type: 3}
+  - {fileID: 2146974852, guid: 23a0303bd5c39414899cf823dd2a38fe, type: 3}
+  - {fileID: -1651923486, guid: 23a0303bd5c39414899cf823dd2a38fe, type: 3}
+  - {fileID: -1909611735, guid: 23a0303bd5c39414899cf823dd2a38fe, type: 3}
+  - {fileID: -303481289, guid: 23a0303bd5c39414899cf823dd2a38fe, type: 3}
+  - {fileID: -1794174439, guid: 23a0303bd5c39414899cf823dd2a38fe, type: 3}
+  - {fileID: -1982510392, guid: 23a0303bd5c39414899cf823dd2a38fe, type: 3}
+  runAxeFrames:
+  - {fileID: -160840470, guid: 5d3089876fe1abb40845da8e8f02cdd1, type: 3}
+  - {fileID: 1863398053, guid: 5d3089876fe1abb40845da8e8f02cdd1, type: 3}
+  - {fileID: -683199288, guid: 5d3089876fe1abb40845da8e8f02cdd1, type: 3}
+  - {fileID: 238532704, guid: 5d3089876fe1abb40845da8e8f02cdd1, type: 3}
+  - {fileID: 1384060289, guid: 5d3089876fe1abb40845da8e8f02cdd1, type: 3}
+  - {fileID: -645356469, guid: 5d3089876fe1abb40845da8e8f02cdd1, type: 3}
+  chopAxeFrames:
+  - {fileID: -835186310, guid: 3917abfe52e96dd4788789ab358d8688, type: 3}
+  - {fileID: 1119227746, guid: 3917abfe52e96dd4788789ab358d8688, type: 3}
+  - {fileID: -1379021670, guid: 3917abfe52e96dd4788789ab358d8688, type: 3}
+  - {fileID: -1146694383, guid: 3917abfe52e96dd4788789ab358d8688, type: 3}
+  - {fileID: -280669304, guid: 3917abfe52e96dd4788789ab358d8688, type: 3}
+  - {fileID: 1815066801, guid: 3917abfe52e96dd4788789ab358d8688, type: 3}
+  hammerFrames:
+  - {fileID: 1717768560, guid: 87bfb9d7065d8e440b64339bdea89fdb, type: 3}
+  - {fileID: 1964762711, guid: 87bfb9d7065d8e440b64339bdea89fdb, type: 3}
+  - {fileID: 752998766, guid: 87bfb9d7065d8e440b64339bdea89fdb, type: 3}
+  idleWoodFrames:
+  - {fileID: 351818159, guid: 14ce2a5ecd8f3d645aa9b4db255e70b2, type: 3}
+  - {fileID: -1849098263, guid: 14ce2a5ecd8f3d645aa9b4db255e70b2, type: 3}
+  - {fileID: 247318756, guid: 14ce2a5ecd8f3d645aa9b4db255e70b2, type: 3}
+  - {fileID: -1579789736, guid: 14ce2a5ecd8f3d645aa9b4db255e70b2, type: 3}
+  - {fileID: 1616746464, guid: 14ce2a5ecd8f3d645aa9b4db255e70b2, type: 3}
+  - {fileID: 1026727574, guid: 14ce2a5ecd8f3d645aa9b4db255e70b2, type: 3}
+  - {fileID: 1027849192, guid: 14ce2a5ecd8f3d645aa9b4db255e70b2, type: 3}
+  - {fileID: 2018246362, guid: 14ce2a5ecd8f3d645aa9b4db255e70b2, type: 3}
+  runWoodFrames:
+  - {fileID: -478954549, guid: d05a7ff8a3c9cfa4dab7aab01ca64797, type: 3}
+  - {fileID: -1530148819, guid: d05a7ff8a3c9cfa4dab7aab01ca64797, type: 3}
+  - {fileID: 433368490, guid: d05a7ff8a3c9cfa4dab7aab01ca64797, type: 3}
+  - {fileID: 2022907310, guid: d05a7ff8a3c9cfa4dab7aab01ca64797, type: 3}
+  - {fileID: 1042954569, guid: d05a7ff8a3c9cfa4dab7aab01ca64797, type: 3}
+  - {fileID: 575653640, guid: d05a7ff8a3c9cfa4dab7aab01ca64797, type: 3}

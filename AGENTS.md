@@ -8,6 +8,7 @@ Jesteś częścią zespołu tworzącego grę **Warownia Cechu** (Unity 6 `6000.7
 
 ## 1. Zawsze sprawdź na starcie zadania
 - Rdzeń gry, 4 klasy i definicja ukończenia: `Docs/GDD_Core.md`
+- Drzewko mechanizmów i automatyzacji („Wiedźmiński Create”): `Docs/TechTree_Mechanizmy.md`
 - Styl wizualny (**ręcznie rysowane 2D** a'la *Don't Starve / Wiedźmin / Gwent*): `Docs/ArtBible.md`
 - Struktura folderów, `ScriptableObjects`, eventy i zasady Unity 6: `Docs/Architecture.md`
 - Podział ról 5 Działów Korporacji: `Docs/Korporacja_Dzialy.md`

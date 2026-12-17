@@ -14,9 +14,9 @@ Gracz zaczyna niemal z niczym w zrujnowanej przystani/osadzie i własnymi rękam
 ### Główna pętla:
 1. **Wybór Klasy / Frakcji** → determinuje bohatera, startowy ekwipunek, bonusy pasywne i styl architektoniczny osady.
 2. **Ręczne Zbieranie i Odbudowa** → gracz chodzi (`WASD`), ścina drzewa / kosi zboże / zbiera zioła (`[E]`), zanosi surowce do magazynu i wpłaca je na place budowy (3 etapy wzrostu).
-3. **Automatyzacja (Pracownicy i Warsztaty)** → po wybudowaniu chat/warsztatów pojawiają się pracownicy, którzy sami ścinają, zbierają, noszą i przetwarzają surowce (tartak, młyn, kuźnia, warzelnia, piec).
+3. **Wiedźmińskie Mechanizmy i Automatyzacja („Wiedźmiński Create”)** → gracz stawia **koła wodne, wiatraki, drewniane wały, tartaki, mielerze, młyny, dymarki z miechami, alembiki i rynny** (szczegóły: `Docs/TechTree_Mechanizmy.md`), łącząc je z pracownikami AI w widoczne na ekranie łańcuchy produkcyjne!
 4. **Życie Osady i Aktywności** → karczma (handel z karczmarką, gra w kości, karcianka), NPC, dialogi, łowienie, polowanie, kopanie, alchemia, żegluga statkiem z przystani.
-5. **Zagrożenia i Zima** → cykl dnia i nocy, zapowiadane nocne ataki potworów (utopiec, wilk, strzyga, leszy, bies), obrona (palisada, wieże, pułapki, walka turowa/taktyczna) oraz odliczanie do zimy i licznik zapasów.
+5. **Zagrożenia i Zima** → cykl dnia i nocy, zapowiadane nocne ataki potworów (utopiec, wilk, strzyga, leszy, bies), obrona (palisada, wieże, pułapki zasilane z linii produkcyjnych) oraz odliczanie do zimy i licznik zapasów.
 
 ---
 

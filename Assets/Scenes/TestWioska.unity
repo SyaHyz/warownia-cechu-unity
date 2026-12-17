@@ -15589,6 +15589,102 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &343299457
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 343299461}
+  - component: {fileID: 343299460}
+  - component: {fileID: 343299458}
+  - component: {fileID: 343299459}
+  m_Layer: 0
+  m_Name: Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &343299458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343299457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.6, g: 0.92, b: 0.64, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 18
+    m_FontStyle: 1
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: 'Cech: Alchemia  [1/2/3]'
+--- !u!114 &343299459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343299457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.9}
+  m_EffectDistance: {x: 1.5, y: -1.5}
+  m_UseGraphicAlpha: 1
+--- !u!222 &343299460
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343299457}
+  m_CullTransparentMesh: 1
+--- !u!224 &343299461
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343299457}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2042249427}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -20, y: -8}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &347549748
 GameObject:
   m_ObjectHideFlags: 0
@@ -17117,7 +17213,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2042249427}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -23399,7 +23496,7 @@ MonoBehaviour:
   m_SelectionSources:
     rid: 6048107102887477347
   m_FalloffIntensity: 0.62
-  m_Color: {r: 1, g: 0.64, b: 0.24, a: 1}
+  m_Color: {r: 0.68, g: 1, b: 0.56, a: 1}
   m_Intensity: 0.85
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
@@ -37325,6 +37422,204 @@ Transform:
   - {fileID: 614473310}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &913960447
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 913960449}
+  - component: {fileID: 913960448}
+  m_Layer: 0
+  m_Name: VillageGameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &913960448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913960447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d62189b4110274e9d76b1d862870d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarowniaCechu.TestWioska.VillageGuildClassController
+  activeClass: 0
+  classPacks:
+  - classType: 0
+    displayName: Alchemia
+    houseTitle: Chata Alchemika
+    accentColor: {r: 0.6, g: 0.92, b: 0.64, a: 1}
+    siteLightColor: {r: 0.68, g: 1, b: 0.56, a: 1}
+    idleAxeFrames:
+    - {fileID: -1171954193, guid: 8a5381660d55fd445b694380fa630b75, type: 3}
+    - {fileID: 1290484023, guid: 8a5381660d55fd445b694380fa630b75, type: 3}
+    - {fileID: 1784688642, guid: 8a5381660d55fd445b694380fa630b75, type: 3}
+    - {fileID: 98508332, guid: 8a5381660d55fd445b694380fa630b75, type: 3}
+    - {fileID: -1601879045, guid: 8a5381660d55fd445b694380fa630b75, type: 3}
+    - {fileID: -1704060657, guid: 8a5381660d55fd445b694380fa630b75, type: 3}
+    - {fileID: 1988861233, guid: 8a5381660d55fd445b694380fa630b75, type: 3}
+    - {fileID: -1605554695, guid: 8a5381660d55fd445b694380fa630b75, type: 3}
+    runAxeFrames:
+    - {fileID: -106225566, guid: 521442c47da8e7348a052e2722d11263, type: 3}
+    - {fileID: 1531310446, guid: 521442c47da8e7348a052e2722d11263, type: 3}
+    - {fileID: -1005074414, guid: 521442c47da8e7348a052e2722d11263, type: 3}
+    - {fileID: -854697438, guid: 521442c47da8e7348a052e2722d11263, type: 3}
+    - {fileID: 276264109, guid: 521442c47da8e7348a052e2722d11263, type: 3}
+    - {fileID: -1142574463, guid: 521442c47da8e7348a052e2722d11263, type: 3}
+    chopAxeFrames:
+    - {fileID: -1218295847, guid: 1f7e656f233d65d4db9ca0ad7b2c654a, type: 3}
+    - {fileID: -1317979416, guid: 1f7e656f233d65d4db9ca0ad7b2c654a, type: 3}
+    - {fileID: 749395491, guid: 1f7e656f233d65d4db9ca0ad7b2c654a, type: 3}
+    - {fileID: -807005950, guid: 1f7e656f233d65d4db9ca0ad7b2c654a, type: 3}
+    - {fileID: 1127486702, guid: 1f7e656f233d65d4db9ca0ad7b2c654a, type: 3}
+    - {fileID: -1614882969, guid: 1f7e656f233d65d4db9ca0ad7b2c654a, type: 3}
+    hammerFrames:
+    - {fileID: -498551449, guid: cfe5974df436f044cb464945c6ccb69a, type: 3}
+    - {fileID: 1186179333, guid: cfe5974df436f044cb464945c6ccb69a, type: 3}
+    - {fileID: -1186402516, guid: cfe5974df436f044cb464945c6ccb69a, type: 3}
+    idleWoodFrames:
+    - {fileID: -115466341, guid: 1e71c4976c1619149836b9e09fd4f6e4, type: 3}
+    - {fileID: -705398434, guid: 1e71c4976c1619149836b9e09fd4f6e4, type: 3}
+    - {fileID: 1816735966, guid: 1e71c4976c1619149836b9e09fd4f6e4, type: 3}
+    - {fileID: -1975147292, guid: 1e71c4976c1619149836b9e09fd4f6e4, type: 3}
+    - {fileID: 537270285, guid: 1e71c4976c1619149836b9e09fd4f6e4, type: 3}
+    - {fileID: 1803555220, guid: 1e71c4976c1619149836b9e09fd4f6e4, type: 3}
+    - {fileID: -1215345068, guid: 1e71c4976c1619149836b9e09fd4f6e4, type: 3}
+    - {fileID: -1960863208, guid: 1e71c4976c1619149836b9e09fd4f6e4, type: 3}
+    runWoodFrames:
+    - {fileID: 833481901, guid: b9b367ff578e6fd4e8cb4e07db472ee7, type: 3}
+    - {fileID: 976231335, guid: b9b367ff578e6fd4e8cb4e07db472ee7, type: 3}
+    - {fileID: 1679131697, guid: b9b367ff578e6fd4e8cb4e07db472ee7, type: 3}
+    - {fileID: 1990124096, guid: b9b367ff578e6fd4e8cb4e07db472ee7, type: 3}
+    - {fileID: 402386170, guid: b9b367ff578e6fd4e8cb4e07db472ee7, type: 3}
+    - {fileID: -2129894331, guid: b9b367ff578e6fd4e8cb4e07db472ee7, type: 3}
+    completedHouseSprite: {fileID: 21300000, guid: 03e2229fbdc1eb941b9a4e5773d40e4d, type: 3}
+  - classType: 1
+    displayName: "Ku\u017Ania"
+    houseTitle: "Ku\u017Ania Cechu"
+    accentColor: {r: 1, g: 0.72, b: 0.44, a: 1}
+    siteLightColor: {r: 1, g: 0.54, b: 0.2, a: 1}
+    idleAxeFrames:
+    - {fileID: 1628991092, guid: 30d3914011b9a70409e45e1f8884c7eb, type: 3}
+    - {fileID: -1740676877, guid: 30d3914011b9a70409e45e1f8884c7eb, type: 3}
+    - {fileID: 1231965852, guid: 30d3914011b9a70409e45e1f8884c7eb, type: 3}
+    - {fileID: 1787739749, guid: 30d3914011b9a70409e45e1f8884c7eb, type: 3}
+    - {fileID: -1516196214, guid: 30d3914011b9a70409e45e1f8884c7eb, type: 3}
+    - {fileID: -1882531699, guid: 30d3914011b9a70409e45e1f8884c7eb, type: 3}
+    - {fileID: -1091465264, guid: 30d3914011b9a70409e45e1f8884c7eb, type: 3}
+    - {fileID: -358127509, guid: 30d3914011b9a70409e45e1f8884c7eb, type: 3}
+    runAxeFrames:
+    - {fileID: 2047626897, guid: 3495d97016e3df044a1987d98d79442d, type: 3}
+    - {fileID: 2118948653, guid: 3495d97016e3df044a1987d98d79442d, type: 3}
+    - {fileID: 964040907, guid: 3495d97016e3df044a1987d98d79442d, type: 3}
+    - {fileID: 669135287, guid: 3495d97016e3df044a1987d98d79442d, type: 3}
+    - {fileID: 480445431, guid: 3495d97016e3df044a1987d98d79442d, type: 3}
+    - {fileID: -1931292674, guid: 3495d97016e3df044a1987d98d79442d, type: 3}
+    chopAxeFrames:
+    - {fileID: 352341406, guid: f700867259c7033409ea39ffa8942a2b, type: 3}
+    - {fileID: -1854565484, guid: f700867259c7033409ea39ffa8942a2b, type: 3}
+    - {fileID: 896051391, guid: f700867259c7033409ea39ffa8942a2b, type: 3}
+    - {fileID: -1366919423, guid: f700867259c7033409ea39ffa8942a2b, type: 3}
+    - {fileID: -2144517435, guid: f700867259c7033409ea39ffa8942a2b, type: 3}
+    - {fileID: 1272469032, guid: f700867259c7033409ea39ffa8942a2b, type: 3}
+    hammerFrames:
+    - {fileID: -639154559, guid: 1d32d959e003dec43a30ea69a2d3a674, type: 3}
+    - {fileID: -123854675, guid: 1d32d959e003dec43a30ea69a2d3a674, type: 3}
+    - {fileID: 1902287510, guid: 1d32d959e003dec43a30ea69a2d3a674, type: 3}
+    idleWoodFrames:
+    - {fileID: -451654648, guid: 9245e13d345ba4549ae588b43a1ada9f, type: 3}
+    - {fileID: 1738780998, guid: 9245e13d345ba4549ae588b43a1ada9f, type: 3}
+    - {fileID: 1690968329, guid: 9245e13d345ba4549ae588b43a1ada9f, type: 3}
+    - {fileID: -969439402, guid: 9245e13d345ba4549ae588b43a1ada9f, type: 3}
+    - {fileID: -630951182, guid: 9245e13d345ba4549ae588b43a1ada9f, type: 3}
+    - {fileID: -500895874, guid: 9245e13d345ba4549ae588b43a1ada9f, type: 3}
+    - {fileID: 1087009151, guid: 9245e13d345ba4549ae588b43a1ada9f, type: 3}
+    - {fileID: 1682525455, guid: 9245e13d345ba4549ae588b43a1ada9f, type: 3}
+    runWoodFrames:
+    - {fileID: 719946103, guid: 298d7c3254ca68f45889fb27b85e2821, type: 3}
+    - {fileID: -1712631847, guid: 298d7c3254ca68f45889fb27b85e2821, type: 3}
+    - {fileID: -1991457230, guid: 298d7c3254ca68f45889fb27b85e2821, type: 3}
+    - {fileID: -12177003, guid: 298d7c3254ca68f45889fb27b85e2821, type: 3}
+    - {fileID: 1167725141, guid: 298d7c3254ca68f45889fb27b85e2821, type: 3}
+    - {fileID: -1488880584, guid: 298d7c3254ca68f45889fb27b85e2821, type: 3}
+    completedHouseSprite: {fileID: 21300000, guid: 4143fef1f3a2e7845b5479ca686df2e6, type: 3}
+  - classType: 2
+    displayName: Wiara i Runy
+    houseTitle: Kaplica Run
+    accentColor: {r: 0.64, g: 0.86, b: 1, a: 1}
+    siteLightColor: {r: 0.46, g: 0.78, b: 1, a: 1}
+    idleAxeFrames:
+    - {fileID: 641680612, guid: b13f071bf0f5bc34db0c8eb62f5e111c, type: 3}
+    - {fileID: -1545187944, guid: b13f071bf0f5bc34db0c8eb62f5e111c, type: 3}
+    - {fileID: 667952664, guid: b13f071bf0f5bc34db0c8eb62f5e111c, type: 3}
+    - {fileID: 1321913548, guid: b13f071bf0f5bc34db0c8eb62f5e111c, type: 3}
+    - {fileID: -1413127201, guid: b13f071bf0f5bc34db0c8eb62f5e111c, type: 3}
+    - {fileID: 1699714172, guid: b13f071bf0f5bc34db0c8eb62f5e111c, type: 3}
+    - {fileID: -247963872, guid: b13f071bf0f5bc34db0c8eb62f5e111c, type: 3}
+    - {fileID: 880685621, guid: b13f071bf0f5bc34db0c8eb62f5e111c, type: 3}
+    runAxeFrames:
+    - {fileID: 1964163724, guid: 3b97711b5956a4f4e89b8cb3e44824d6, type: 3}
+    - {fileID: -71416787, guid: 3b97711b5956a4f4e89b8cb3e44824d6, type: 3}
+    - {fileID: -305655814, guid: 3b97711b5956a4f4e89b8cb3e44824d6, type: 3}
+    - {fileID: 1528808076, guid: 3b97711b5956a4f4e89b8cb3e44824d6, type: 3}
+    - {fileID: 37995503, guid: 3b97711b5956a4f4e89b8cb3e44824d6, type: 3}
+    - {fileID: 1174426050, guid: 3b97711b5956a4f4e89b8cb3e44824d6, type: 3}
+    chopAxeFrames:
+    - {fileID: 1008936968, guid: ec6aacf9c492a4e40b552cf214c93394, type: 3}
+    - {fileID: -2065458825, guid: ec6aacf9c492a4e40b552cf214c93394, type: 3}
+    - {fileID: 1308083735, guid: ec6aacf9c492a4e40b552cf214c93394, type: 3}
+    - {fileID: 323794550, guid: ec6aacf9c492a4e40b552cf214c93394, type: 3}
+    - {fileID: -672214769, guid: ec6aacf9c492a4e40b552cf214c93394, type: 3}
+    - {fileID: -139655901, guid: ec6aacf9c492a4e40b552cf214c93394, type: 3}
+    hammerFrames:
+    - {fileID: -692241667, guid: 74da7950f46896b4cb19232a080e7299, type: 3}
+    - {fileID: -430031945, guid: 74da7950f46896b4cb19232a080e7299, type: 3}
+    - {fileID: -459795214, guid: 74da7950f46896b4cb19232a080e7299, type: 3}
+    idleWoodFrames:
+    - {fileID: -1213634639, guid: ba5b5edb13f0c054ea011f56b13d8c23, type: 3}
+    - {fileID: 966738648, guid: ba5b5edb13f0c054ea011f56b13d8c23, type: 3}
+    - {fileID: 1611551701, guid: ba5b5edb13f0c054ea011f56b13d8c23, type: 3}
+    - {fileID: -1948827914, guid: ba5b5edb13f0c054ea011f56b13d8c23, type: 3}
+    - {fileID: 1322903984, guid: ba5b5edb13f0c054ea011f56b13d8c23, type: 3}
+    - {fileID: 1493572409, guid: ba5b5edb13f0c054ea011f56b13d8c23, type: 3}
+    - {fileID: 1583462798, guid: ba5b5edb13f0c054ea011f56b13d8c23, type: 3}
+    - {fileID: 435185153, guid: ba5b5edb13f0c054ea011f56b13d8c23, type: 3}
+    runWoodFrames:
+    - {fileID: -1902450595, guid: 4c385423efb400a41a288c4c87de8331, type: 3}
+    - {fileID: 454677742, guid: 4c385423efb400a41a288c4c87de8331, type: 3}
+    - {fileID: 2093802484, guid: 4c385423efb400a41a288c4c87de8331, type: 3}
+    - {fileID: 259718449, guid: 4c385423efb400a41a288c4c87de8331, type: 3}
+    - {fileID: -806556115, guid: 4c385423efb400a41a288c4c87de8331, type: 3}
+    - {fileID: -728456527, guid: 4c385423efb400a41a288c4c87de8331, type: 3}
+    completedHouseSprite: {fileID: 21300000, guid: 2dae2ad4513118544ba066438d6e9294, type: 3}
+  hero: {fileID: 1056034512}
+  constructionSite: {fileID: 1918842983}
+  completedHouseRenderer: {fileID: 1918842984}
+  siteWarmLight: {fileID: 540826917}
+  hudClassLabel: {fileID: 343299458}
+--- !u!4 &913960449
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913960447}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &914193286
 GameObject:
   m_ObjectHideFlags: 0
@@ -41975,7 +42270,7 @@ PrefabInstance:
     - target: {fileID: 6301744519690895505, guid: 189c3c42f50688d46bd60c91f6b3e418, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1476865393, guid: 6333b493e209bad4c873858d3da7b05c, type: 3}
+      objectReference: {fileID: -1171954193, guid: 8a5381660d55fd445b694380fa630b75, type: 3}
     - target: {fileID: 6301744519690895505, guid: 189c3c42f50688d46bd60c91f6b3e418, type: 3}
       propertyPath: m_Color.b
       value: 0.9
@@ -42055,6 +42350,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7317434633317249988, guid: 189c3c42f50688d46bd60c91f6b3e418, type: 3}
   m_PrefabInstance: {fileID: 1056034510}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1056034512 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4722652448671918528, guid: 189c3c42f50688d46bd60c91f6b3e418, type: 3}
+  m_PrefabInstance: {fileID: 1056034510}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e440cbfb79c66b14fa69363e2b774de8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarowniaCechu.TestWioska.VillageHeroController
 --- !u!1 &1058184956
 GameObject:
   m_ObjectHideFlags: 0
@@ -74744,7 +75050,7 @@ PrefabInstance:
     - target: {fileID: 6268034105802611372, guid: 20fec4c7f8423334eb840d7f0036bc41, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 117cfea7fec70714faefcb4ef52f2cc5, type: 3}
+      objectReference: {fileID: 21300000, guid: 03e2229fbdc1eb941b9a4e5773d40e4d, type: 3}
     - target: {fileID: 6268034105802611372, guid: 20fec4c7f8423334eb840d7f0036bc41, type: 3}
       propertyPath: m_Color.b
       value: 0.87
@@ -74895,6 +75201,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9be563386dca769498f1a27b6daa9958, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarowniaCechu.TestWioska.ConstructionSite
+--- !u!212 &1918842984 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 6268034105802611372, guid: 20fec4c7f8423334eb840d7f0036bc41, type: 3}
+  m_PrefabInstance: {fileID: 1918842980}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1919386924
 GameObject:
   m_ObjectHideFlags: 0
@@ -79229,6 +79540,156 @@ MonoBehaviour:
         m_SelectedHashCode: 3
         m_SelectedSource:
           rid: -2
+--- !u!1 &2042249426
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2042249427}
+  - component: {fileID: 2042249431}
+  - component: {fileID: 2042249430}
+  - component: {fileID: 2042249429}
+  - component: {fileID: 2042249428}
+  m_Layer: 0
+  m_Name: GuildClassBadge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2042249427
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042249426}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 343299461}
+  m_Father: {fileID: 393052895}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -22, y: -18}
+  m_SizeDelta: {x: 290, y: 44}
+  m_Pivot: {x: 1, y: 1}
+--- !u!114 &2042249428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042249426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 1.15, g: 1.12, b: 1.05, a: 1}
+    m_PressedColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 2042249430}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 913960448}
+        m_TargetAssemblyTypeName: WarowniaCechu.TestWioska.VillageGuildClassController, Assembly-CSharp
+        m_MethodName: CycleGuildClass
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2042249429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042249426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.38, g: 0.31, b: 0.22, a: 0.92}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!114 &2042249430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042249426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.11, g: 0.1, b: 0.09, a: 0.82}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2042249431
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042249426}
+  m_CullTransparentMesh: 1
 --- !u!1 &2042794433
 GameObject:
   m_ObjectHideFlags: 0
@@ -82433,3 +82894,4 @@ SceneRoots:
   - {fileID: 72700053}
   - {fileID: 741384015}
   - {fileID: 1100891850}
+  - {fileID: 913960449}

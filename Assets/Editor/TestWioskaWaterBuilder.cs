@@ -356,7 +356,7 @@ namespace WarowniaCechu.Editor
             reflRoot.transform.SetParent(parent, false);
 
             // 1. Deep dark wavy reflections of shoreline trees (sortingOrder = -16, rendered ONLY over water, clipped cleanly beneath GroundTilemap -10!)
-            ChoppableTree[] trees = UnityEngine.Object.FindObjectsByType<ChoppableTree>(FindObjectsSortMode.None);
+            ChoppableTree[] trees = UnityEngine.Object.FindObjectsByType<ChoppableTree>();
             foreach (ChoppableTree t in trees)
             {
                 Sprite treeSp = (t.grownFrames != null && t.grownFrames.Length > 0) ? t.grownFrames[0] : t.GetComponent<SpriteRenderer>()?.sprite;

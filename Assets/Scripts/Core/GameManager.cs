@@ -8,8 +8,8 @@ namespace WarowniaCechu.Core
     {
         public static GameManager Instance { get; private set; }
 
-        public const float WorldUnitsWidth = 26.88f;
-        public const float WorldUnitsHeight = 15.12f;
+        public const float WorldUnitsWidth = 53.76f;
+        public const float WorldUnitsHeight = 30.24f;
         private const int MaxOfflineSec = 8 * 3600;
         private const float OfflineEfficiency = 0.5f;
         private const int MinOfflineSec = 30;
@@ -47,6 +47,8 @@ namespace WarowniaCechu.Core
             if (ProceduralAudio.Instance != null)
             {
                 ProceduralAudio.Instance.SoundEnabled = State.soundEnabled;
+                ProceduralAudio.Instance.MusicEnabled = State.musicEnabled;
+                ProceduralAudio.Instance.StartOverworldMusicIfReady();
             }
 
             if (State.started)
@@ -143,7 +145,78 @@ namespace WarowniaCechu.Core
         {
             float nx = (worldPos.x / WorldUnitsWidth) + 0.5f;
             float ny = 0.5f - (worldPos.y / WorldUnitsHeight);
-            return new Vector2(Mathf.Clamp(nx, 0.04f, 0.96f), Mathf.Clamp(ny, 0.06f, 0.93f));
+            return new Vector2(Mathf.Clamp(nx, 0.02f, 0.98f), Mathf.Clamp(ny, 0.03f, 0.97f));
+        }
+
+        public RegionDef GetRegionAt(float nx, float ny)
+        {
+            if (Data?.regions == null || Data.regions.Count == 0) return null;
+            foreach (RegionDef r in Data.regions)
+            {
+                if (nx >= r.minX && nx <= r.maxX && ny >= r.minY && ny <= r.maxY)
+                    return r;
+            }
+            return Data.regions[0];
+        }
+
+        public void CheckRegionDiscovery(float nx, float ny)
+        {
+            if (State == null || !State.started) return;
+            RegionDef r = GetRegionAt(nx, ny);
+            if (r == null) return;
+            if (State.discoveredRegions == null) State.discoveredRegions = new System.Collections.Generic.List<string>();
+            if (State.discoveredRegions.Contains(r.id)) return;
+
+            State.discoveredRegions.Add(r.id);
+            if (r.discoveryGold > 0)
+            {
+                State.gold += r.discoveryGold;
+                State.totalGoldEarned += r.discoveryGold;
+            }
+            if (r.discoverySupplies > 0)
+            {
+                State.supplies += r.discoverySupplies;
+            }
+
+            State.chronicle.Insert(0, new ChronicleEntry
+            {
+                id = $"reg_{r.id}",
+                title = $"Odkryto krainę: {r.name}",
+                summary = $"Twoi zwiadowcy wkroczyli na nowe ziemie ({r.subtitle}). Zdobyto +{r.discoveryGold} Orenów i +{r.discoverySupplies} Zasobów.",
+                timeSec = State.gameTimeSec
+            });
+
+            ProceduralAudio.Instance?.PlayQuestChord();
+            string rewardStr = (r.discoveryGold > 0 || r.discoverySupplies > 0)
+                ? $" (+{r.discoveryGold} Or., +{r.discoverySupplies} Zas.)"
+                : "";
+            OnToast?.Invoke($"Odkryto region: {r.name}{rewardStr}");
+            SaveGame();
+            NotifyChanged();
+        }
+
+        public void CompleteTrailEncounter(string title, int gold, int supplies, int recruits, int morale)
+        {
+            if (State == null || !State.started) return;
+            if (gold > 0)
+            {
+                State.gold += gold;
+                State.totalGoldEarned += gold;
+            }
+            if (supplies > 0) State.supplies += supplies;
+            if (recruits > 0) State.recruits = Mathf.Min(GetRecruitCap(), State.recruits + recruits);
+            if (morale != 0) State.morale = Mathf.Clamp(State.morale + morale, 0, 100);
+            State.encountersCompleted++;
+
+            ProceduralAudio.Instance?.PlayQuestChord();
+            System.Collections.Generic.List<string> parts = new System.Collections.Generic.List<string>();
+            if (gold > 0) parts.Add($"+{gold} Or.");
+            if (supplies > 0) parts.Add($"+{supplies} Zas.");
+            if (recruits > 0) parts.Add($"+{recruits} Rekr.");
+            if (morale > 0) parts.Add($"+{morale} Mor.");
+            OnToast?.Invoke($"Zdarzenie: {title} ({string.Join(", ", parts)})");
+            SaveGame();
+            NotifyChanged();
         }
 
         // === GAME LIFECYCLE ===
@@ -168,7 +241,7 @@ namespace WarowniaCechu.Core
         {
             var s = new GameStateData
             {
-                version = 2,
+                version = 3,
                 started = started,
                 startingGuild = startingGuild,
                 gold = 180,
@@ -176,12 +249,14 @@ namespace WarowniaCechu.Core
                 recruits = 18,
                 morale = startingGuild == "faith" ? 72 : 58,
                 lastSavedUnixSec = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
-                heroNormX = 0.468f,
-                heroNormY = 0.615f,
+                heroNormX = 0.234f,
+                heroNormY = 0.3075f,
                 nextNewsTimerSec = 60f,
-                soundEnabled = true
+                soundEnabled = true,
+                musicEnabled = true
             };
             s.unlockedGuilds.Add(startingGuild);
+            s.discoveredRegions.Add("nw_valley");
             s.SetCampLevel("commander_tent", 1);
             s.SetCampLevel("campfire", 1);
             s.SetCampLevel("alchemy_tent", startingGuild == "alchemy" ? 1 : 0);
@@ -272,19 +347,22 @@ namespace WarowniaCechu.Core
         {
             int count = State.resolvedLandmarks.Count;
             int total = Data.landmarks.Count;
+            int regCount = State.discoveredRegions != null ? State.discoveredRegions.Count : 1;
 
             if (!State.resolvedLandmarks.Contains("signpost") && !State.resolvedLandmarks.Contains("village"))
                 return new QuestBannerInfo { title = "CISZA PRZED BURZĄ", objective = "Zbadaj Rozdroże Traktów lub udaj się do Jastrzębiej Woli", completedCount = count, totalLandmarks = total };
             if (count < 4)
-                return new QuestBannerInfo { title = "GŁOSY Z DOLINY", objective = $"Rozwiąż sprawy krainy ({count}/4) i rozbuduj Obóz Cechu", completedCount = count, totalLandmarks = total };
+                return new QuestBannerInfo { title = "GŁOSY Z DOLINY", objective = $"Rozwiąż sprawy doliny ({count}/4) i rozbuduj Obóz Cechu [C]", completedCount = count, totalLandmarks = total };
             if (State.unlockedGuilds.Count < 2)
-                return new QuestBannerInfo { title = "SOJUSZ CECHÓW", objective = "Otwórz Obóz (klawisz C) i odblokuj drugą ścieżkę szkolenia", completedCount = count, totalLandmarks = total };
-            if (!State.resolvedLandmarks.Contains("marsh_circle"))
-                return new QuestBannerInfo { title = "CIEŃ NAD UROCZYSKIEM", objective = "Udaj się na Uroczysko Mokradeł (płd.-zach.) i złam Klątwę", completedCount = count, totalLandmarks = total };
+                return new QuestBannerInfo { title = "SOJUSZ CECHÓW", objective = "Otwórz Obóz [C] i odblokuj drugą ścieżkę szkolenia", completedCount = count, totalLandmarks = total };
+            if (regCount < 3)
+                return new QuestBannerInfo { title = "ZA GRANICĄ DOLINY", objective = $"Odkryj nowe krainy na wschodzie i południu (odkryto {regCount}/4, użyj Minimapy [M])", completedCount = count, totalLandmarks = total };
+            if (!State.resolvedLandmarks.Contains("ravenrock_castle") || !State.resolvedLandmarks.Contains("kings_barrow"))
+                return new QuestBannerInfo { title = "TWIERDZE I KURHANY", objective = "Zdobądź Zamek Kruczej Skały (płn.-wsch.) oraz Kurhan Królów (płd.-wsch.)", completedCount = count, totalLandmarks = total };
             if (count < total)
-                return new QuestBannerInfo { title = "WŁADCA WAROWNI", objective = $"Zjednocz pozostałe placówki doliny ({count}/{total})", completedCount = count, totalLandmarks = total };
+                return new QuestBannerInfo { title = "WŁADCA CZTERECH KRAIN", objective = $"Zjednocz pozostałe placówki królestwa ({count}/{total})", completedCount = count, totalLandmarks = total };
 
-            return new QuestBannerInfo { title = "LEGENDA SZLAKU", objective = "Wszystkie ziemie doliny zjednoczone pod sztandarem Cechu!", completedCount = count, totalLandmarks = total };
+            return new QuestBannerInfo { title = "LEGENDA SZLAKU", objective = "Wszystkie cztery krainy zjednoczone pod sztandarem Warowni Cechu!", completedCount = count, totalLandmarks = total };
         }
 
         // === PICKUPS & STORY CHOICES ===
@@ -499,6 +577,14 @@ namespace WarowniaCechu.Core
             NotifyChanged();
         }
 
+        public void ToggleMusic()
+        {
+            State.musicEnabled = !State.musicEnabled;
+            if (ProceduralAudio.Instance != null) ProceduralAudio.Instance.MusicEnabled = State.musicEnabled;
+            SaveGame();
+            NotifyChanged();
+        }
+
         // === PERSISTENCE ===
         public void SaveGame()
         {
@@ -531,8 +617,20 @@ namespace WarowniaCechu.Core
                 {
                     string json = File.ReadAllText(SaveFilePath);
                     GameStateData loaded = JsonUtility.FromJson<GameStateData>(json);
-                    if (loaded != null && loaded.version == 2 && loaded.started)
+                    if (loaded != null && (loaded.version == 2 || loaded.version == 3) && loaded.started)
                     {
+                        if (loaded.version == 2)
+                        {
+                            // Migrate coordinates from single-quadrant v2 map to 2x2 v3 map (NW quadrant)
+                            loaded.heroNormX *= 0.5f;
+                            loaded.heroNormY *= 0.5f;
+                            loaded.version = 3;
+                            loaded.musicEnabled = true;
+                        }
+                        if (loaded.discoveredRegions == null)
+                            loaded.discoveredRegions = new System.Collections.Generic.List<string>();
+                        if (!loaded.discoveredRegions.Contains("nw_valley"))
+                            loaded.discoveredRegions.Add("nw_valley");
                         State = loaded;
                         return;
                     }

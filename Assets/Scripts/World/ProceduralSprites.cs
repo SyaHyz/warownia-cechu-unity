@@ -161,6 +161,40 @@ namespace WarowniaCechu.World
             return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 64f);
         }
 
+        public static Sprite CreateEncounterSprite(string kind)
+        {
+            const int s = 56;
+            Texture2D tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+            Color clear = new Color(0, 0, 0, 0);
+            Color ink = new Color(0.08f, 0.05f, 0.04f, 1f);
+            Color gold = new Color(0.98f, 0.85f, 0.48f, 1f);
+
+            for (int y = 0; y < s; y++)
+                for (int x = 0; x < s; x++)
+                    tex.SetPixel(x, y, clear);
+
+            Color core = kind switch
+            {
+                "monster" => new Color(0.82f, 0.24f, 0.22f, 1f),
+                "merchant" => new Color(0.90f, 0.68f, 0.20f, 1f),
+                "bard" => new Color(0.56f, 0.38f, 0.82f, 1f),
+                _ => new Color(0.28f, 0.72f, 0.52f, 1f)
+            };
+
+            // Outer pulsing aura + ornate hexagonal/circular medallion
+            DrawCircle(tex, 28, 28, 25, new Color(core.r, core.g, core.b, 0.25f));
+            DrawCircle(tex, 28, 28, 18, ink);
+            DrawCircle(tex, 28, 28, 15, gold);
+            DrawCircle(tex, 28, 28, 12, core);
+
+            // Center emblem (crossed slash / star)
+            DrawLine(tex, 22, 22, 34, 34, 2, gold);
+            DrawLine(tex, 34, 22, 22, 34, 2, gold);
+
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 64f);
+        }
+
         public static Sprite CreateSoftGlowSprite()
         {
             const int s = 64;

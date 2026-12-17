@@ -4,10 +4,25 @@ using System.Collections.Generic;
 namespace WarowniaCechu.Core
 {
     [Serializable]
+    public class RegionDef
+    {
+        public string id;
+        public string name;
+        public string subtitle;
+        public float minX;
+        public float maxX;
+        public float minY;
+        public float maxY;
+        public int discoveryGold;
+        public int discoverySupplies;
+    }
+
+    [Serializable]
     public class WorldDataContainer
     {
-        public float worldWidth = 2688f;
-        public float worldHeight = 1512f;
+        public float worldWidth = 5376f;
+        public float worldHeight = 3024f;
+        public List<RegionDef> regions = new List<RegionDef>();
         public List<GuildDef> guilds = new List<GuildDef>();
         public List<CampBuildingDef> campBuildings = new List<CampBuildingDef>();
         public List<WorldPickupDef> pickups = new List<WorldPickupDef>();
@@ -146,7 +161,7 @@ namespace WarowniaCechu.Core
     [Serializable]
     public class GameStateData
     {
-        public int version = 2;
+        public int version = 3;
         public bool started;
         public string startingGuild = "alchemy";
         public List<string> unlockedGuilds = new List<string>();
@@ -160,12 +175,13 @@ namespace WarowniaCechu.Core
         public float gameTimeSec;
         public long lastSavedUnixSec;
 
-        public float heroNormX = 0.468f;
-        public float heroNormY = 0.615f;
+        public float heroNormX = 0.234f;
+        public float heroNormY = 0.3075f;
 
         public List<string> resolvedLandmarks = new List<string>();
         public List<string> claimedOutposts = new List<string>();
         public List<string> collectedPickups = new List<string>();
+        public List<string> discoveredRegions = new List<string>();
         public List<KeyIntPair> campLevels = new List<KeyIntPair>();
         public List<KeyFloatPair> repeatableCooldowns = new List<KeyFloatPair>();
 
@@ -175,6 +191,8 @@ namespace WarowniaCechu.Core
 
         public List<ChronicleEntry> chronicle = new List<ChronicleEntry>();
         public bool soundEnabled = true;
+        public bool musicEnabled = true;
+        public int encountersCompleted = 0;
 
         public int GetCampLevel(string id)
         {

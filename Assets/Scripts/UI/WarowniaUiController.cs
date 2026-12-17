@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using WarowniaCechu.Core;
 using WarowniaCechu.World;
@@ -15,6 +16,10 @@ namespace WarowniaCechu.UI
         [Header("Illustrated Artwork (Auto-assigned by WarowniaSceneBuilder)")]
         public Sprite guildCampSprite;
         public Sprite eventSceneSprite;
+        public Sprite mapTileNW;
+        public Sprite mapTileNE;
+        public Sprite mapTileSW;
+        public Sprite mapTileSE;
         public HeroController heroController;
 
         private Font _font;
@@ -26,9 +31,11 @@ namespace WarowniaCechu.UI
         private Text _questTitleText;
         private Text _questObjText;
         private Text _moraleStripText;
+        private Text _regionStripText;
         private Text _goldText;
         private Text _suppliesText;
         private Text _recruitsText;
+        private Text _musicBtnText;
         private GameObject _newsBanner;
         private Text _newsBannerText;
         private GameObject _interactBtnObj;
@@ -36,6 +43,15 @@ namespace WarowniaCechu.UI
         private GameObject _toastBox;
         private Text _toastText;
         private float _toastTimer;
+
+        // Interactive 2x2 Minimap
+        private GameObject _minimapPanel;
+        private RectTransform _minimapCanvasRect;
+        private RectTransform _minimapHeroDot;
+        private readonly Dictionary<string, Image> _minimapLandmarkDots = new Dictionary<string, Image>();
+        private readonly List<RectTransform> _minimapEncounterDots = new List<RectTransform>();
+        private bool _minimapVisible = true;
+        private float _minimapRefreshTimer;
 
         // Modal container
         private GameObject _modalBackdrop;
@@ -148,10 +164,24 @@ namespace WarowniaCechu.UI
                     ProceduralAudio.Instance?.PlayParchment();
                     OpenModal("chronicle");
                 }
+                else if (Input.GetKeyDown(KeyCode.M))
+                {
+                    ToggleMinimap();
+                }
             }
             else if (_interactBtnObj != null)
             {
                 _interactBtnObj.SetActive(false);
+            }
+
+            if (gm.State.started && _minimapVisible && _minimapPanel != null)
+            {
+                _minimapRefreshTimer -= Time.unscaledDeltaTime;
+                if (_minimapRefreshTimer <= 0f)
+                {
+                    _minimapRefreshTimer = 0.12f;
+                    UpdateMinimapMarkers();
+                }
             }
 
             if (Input.GetKeyDown(KeyCode.Escape) && _openModalKind != "none" && _openModalKind != "start")
@@ -233,10 +263,34 @@ namespace WarowniaCechu.UI
             var morale = gm.GetMoraleTier();
             _moraleStripText.text = $"Morale: {gm.State.morale}% ({morale.label})  •  Placówki: {gm.State.claimedOutposts.Count}/{quest.totalLandmarks}  •  Ścieżki: {gm.State.unlockedGuilds.Count}/3";
 
+            if (_regionStripText != null)
+            {
+                RegionDef reg = gm.GetRegionAt(gm.State.heroNormX, gm.State.heroNormY);
+                string regName = reg != null ? reg.name : "Dolina Jastrzębiej Woli";
+                int disc = gm.State.discoveredRegions != null ? gm.State.discoveredRegions.Count : 1;
+                int totalReg = gm.Data.regions != null && gm.Data.regions.Count > 0 ? gm.Data.regions.Count : 4;
+                _regionStripText.text = $"Region: {regName}  •  Krainy: {disc}/{totalReg}  •  Zdarzenia: {gm.State.encountersCompleted}";
+            }
+
+            if (_musicBtnText != null)
+            {
+                bool musOn = gm.State.soundEnabled && gm.State.musicEnabled;
+                _musicBtnText.text = musOn ? "♪ MUZ" : "♪ OFF";
+            }
+
             var rates = gm.GetPassiveRates();
             _goldText.text = $"{gm.State.gold} Or.\n+{rates.goldPerMin}/min";
             _suppliesText.text = $"{gm.State.supplies} Zas.\n+{rates.suppliesPerMin}/min";
             _recruitsText.text = $"×{gm.State.recruits} Rekr.\nlimit {gm.GetRecruitCap()}";
+
+            UpdateMinimapMarkers();
+        }
+
+        private void ToggleMinimap()
+        {
+            _minimapVisible = !_minimapVisible;
+            if (_minimapPanel != null) _minimapPanel.SetActive(_minimapVisible);
+            ProceduralAudio.Instance?.PlayParchment();
         }
 
         // === BUILD PERSISTENT THRONEBREAKER HUD ===
@@ -258,13 +312,18 @@ namespace WarowniaCechu.UI
             _questObjText = CreateText("QuestObj", questBox, "— Zbadaj Rozdroże Traktów", 15, TextAnchor.LowerLeft, ColMuted, FontStyle.Normal);
             SetPadding(_questObjText.rectTransform, 24, 40, 14, 10);
 
-            RectTransform moraleBox = CreatePanel("MoraleStrip", _hudGroup.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -108), new Vector2(530, -138), new Color(0.08f, 0.07f, 0.05f, 0.9f)).GetComponent<RectTransform>();
+            RectTransform moraleBox = CreatePanel("MoraleStrip", _hudGroup.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -108), new Vector2(540, -138), new Color(0.08f, 0.07f, 0.05f, 0.9f)).GetComponent<RectTransform>();
             AddBorder(moraleBox.gameObject, new Color(0.6f, 0.48f, 0.28f, 0.6f));
             _moraleStripText = CreateText("MoraleTxt", moraleBox, "Morale: 58%", 13, TextAnchor.MiddleLeft, ColMuted, FontStyle.Bold);
             SetPadding(_moraleStripText.rectTransform, 12, 2, 10, 2);
 
-            // Top-Right Resource Bar + Camp / Chronicle / Options buttons
-            RectTransform resBar = CreatePanel("ResourceBar", _hudGroup.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-740, -18), new Vector2(-18, -82), Color.clear).GetComponent<RectTransform>();
+            RectTransform regionBox = CreatePanel("RegionStrip", _hudGroup.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -144), new Vector2(540, -172), new Color(0.11f, 0.09f, 0.06f, 0.92f)).GetComponent<RectTransform>();
+            AddBorder(regionBox.gameObject, new Color(0.76f, 0.59f, 0.30f, 0.7f));
+            _regionStripText = CreateText("RegionTxt", regionBox, "Region: Dolina Jastrzębiej Woli", 13, TextAnchor.MiddleLeft, ColGoldBright, FontStyle.Bold);
+            SetPadding(_regionStripText.rectTransform, 12, 2, 10, 2);
+
+            // Top-Right Resource Bar + Camp / Chronicle / Minimap / Music / Options buttons
+            RectTransform resBar = CreatePanel("ResourceBar", _hudGroup.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-930, -18), new Vector2(-18, -82), Color.clear).GetComponent<RectTransform>();
             HorizontalLayoutGroup hlg = resBar.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 8;
             hlg.childControlWidth = true;
@@ -277,6 +336,8 @@ namespace WarowniaCechu.UI
 
             CreateTopButton(resBar, "OBÓZ [C]", ColGoldBtn, () => { ProceduralAudio.Instance?.PlayParchment(); OpenModal("camp"); });
             CreateTopButton(resBar, "KRONIKA [J]", ColMidPanel, () => { ProceduralAudio.Instance?.PlayParchment(); OpenModal("chronicle"); });
+            CreateTopButton(resBar, "MAPA [M]", ColMidPanel, ToggleMinimap);
+            _musicBtnText = CreateTopButtonWithText(resBar, "♪ MUZ", ColMidPanel, () => { GameManager.Instance?.ToggleMusic(); });
             CreateTopButton(resBar, "OPCJE", ColMidPanel, () => OpenModal("options"));
 
             // Trail News Banner
@@ -287,10 +348,13 @@ namespace WarowniaCechu.UI
             _newsBanner.SetActive(false);
 
             // Bottom-Left Controls Hint
-            RectTransform hint = CreatePanel("ControlsHint", _hudGroup.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(18, 18), new Vector2(650, 56), new Color(0.08f, 0.07f, 0.05f, 0.9f)).GetComponent<RectTransform>();
+            RectTransform hint = CreatePanel("ControlsHint", _hudGroup.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(18, 18), new Vector2(780, 56), new Color(0.08f, 0.07f, 0.05f, 0.9f)).GetComponent<RectTransform>();
             AddBorder(hint.gameObject, new Color(0.6f, 0.48f, 0.28f, 0.55f));
-            Text ht = CreateText("HintTxt", hint, "LPM / WASD: Ruch  •  E: Interakcja  •  C: Obóz Cechu  •  J: Kronika  •  Kółko: Zoom  •  PPM: Przesuń kamerę", 13, TextAnchor.MiddleLeft, ColMuted, FontStyle.Normal);
+            Text ht = CreateText("HintTxt", hint, "LPM / WASD: Ruch  •  Shift: Sprint  •  E: Interakcja  •  C: Obóz  •  J: Kronika  •  M: Minimapa  •  Kółko: Zoom", 13, TextAnchor.MiddleLeft, ColMuted, FontStyle.Normal);
             SetPadding(ht.rectTransform, 14, 4, 14, 4);
+
+            // Bottom-Right Interactive 2x2 Minimap
+            BuildMinimap();
 
             // Bottom-Right Thronebreaker Parchment Interact CTA
             _interactBtnObj = CreatePanel("InteractCTA", _hudGroup.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-380, 18), new Vector2(-18, 68), ColParchment);
@@ -559,26 +623,50 @@ namespace WarowniaCechu.UI
             SetPadding(ht.rectTransform, 22, 4, 80, 4);
             CreateCloseButton(head.transform);
 
-            // Left: Clickable Landmarks
-            RectTransform left = CreatePanel("LandmarksCol", card, new Vector2(0, 0), new Vector2(0.5f, 1), new Vector2(18, 18), new Vector2(-8, -78), Color.clear).GetComponent<RectTransform>();
-            VerticalLayoutGroup lv = left.gameObject.AddComponent<VerticalLayoutGroup>();
+            // Left: Scrollable Clickable Landmarks (21 locations across 4 regions)
+            GameObject scrollObj = CreatePanel("LandmarksScroll", card, new Vector2(0, 0), new Vector2(0.52f, 1), new Vector2(18, 18), new Vector2(-8, -78), new Color(0.06f, 0.05f, 0.04f, 0.7f));
+            AddBorder(scrollObj, ColBorderGold);
+            ScrollRect sr = scrollObj.AddComponent<ScrollRect>();
+            sr.horizontal = false;
+            sr.vertical = true;
+            sr.scrollSensitivity = 28f;
+            scrollObj.AddComponent<RectMask2D>();
+
+            GameObject contentGo = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+            contentGo.transform.SetParent(scrollObj.transform, false);
+            RectTransform contentRt = contentGo.GetComponent<RectTransform>();
+            contentRt.anchorMin = new Vector2(0, 1);
+            contentRt.anchorMax = new Vector2(1, 1);
+            contentRt.pivot = new Vector2(0.5f, 1);
+            contentRt.offsetMin = Vector2.zero;
+            contentRt.offsetMax = Vector2.zero;
+
+            VerticalLayoutGroup lv = contentGo.GetComponent<VerticalLayoutGroup>();
+            lv.padding = new RectOffset(8, 8, 8, 8);
             lv.spacing = 6;
             lv.childControlWidth = true;
             lv.childControlHeight = false;
+            lv.childForceExpandHeight = false;
+
+            ContentSizeFitter csf = contentGo.GetComponent<ContentSizeFitter>();
+            csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            sr.viewport = scrollObj.GetComponent<RectTransform>();
+            sr.content = contentRt;
 
             foreach (LandmarkDef lm in gm.Data.landmarks)
             {
                 bool done = gm.State.resolvedLandmarks.Contains(lm.id);
                 LandmarkDef targetLm = lm;
-                AddLayoutButton(left, $"{(done ? "✓ " : "★ ")}{lm.name}  —  {(done ? "Sojusznik" : "Idź tam →")}", ColMidPanel, true, () =>
+                AddLayoutButton(contentRt, $"{(done ? "✓ " : "★ ")}{lm.name}  —  {(done ? "Sojusznik" : "Idź tam →")}\n<size=11><color=#B8A98E>{lm.subtitle}</color></size>", ColMidPanel, true, () =>
                 {
                     if (heroController != null) heroController.WalkToLandmark(targetLm);
                     CloseModal();
-                }, 48);
+                }, 52);
             }
 
             // Right: Chronicle entries
-            RectTransform right = CreatePanel("ChronicleCol", card, new Vector2(0.5f, 0), new Vector2(1, 1), new Vector2(8, 18), new Vector2(-18, -78), ColDarkPanel).GetComponent<RectTransform>();
+            RectTransform right = CreatePanel("ChronicleCol", card, new Vector2(0.52f, 0), new Vector2(1, 1), new Vector2(8, 18), new Vector2(-18, -78), ColDarkPanel).GetComponent<RectTransform>();
             AddBorder(right.gameObject, ColBorderGold);
             VerticalLayoutGroup rv = right.gameObject.AddComponent<VerticalLayoutGroup>();
             rv.padding = new RectOffset(14, 14, 14, 14);
@@ -598,7 +686,7 @@ namespace WarowniaCechu.UI
         private void BuildOptionsModal()
         {
             GameManager gm = GameManager.Instance;
-            RectTransform card = CreateModalCard(560, 400);
+            RectTransform card = CreateModalCard(580, 460);
             GameObject head = CreatePanel("Head", card, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -60), Vector2.zero, ColMidPanel);
             AddBorder(head, ColBorderGold);
             Text ht = CreateText("Title", head.transform, "ZAPIS GRY I OPCJE", 19, TextAnchor.MiddleLeft, ColGoldBright, FontStyle.Bold);
@@ -611,14 +699,15 @@ namespace WarowniaCechu.UI
             vlg.childControlWidth = true;
             vlg.childControlHeight = false;
 
-            AddLayoutText(body, $"Plik zapisu JSON:\n{Application.persistentDataPath}", 13, ColMuted, 56);
-            AddLayoutButton(body, "ZAPISZ STAN GRY TERAZ", ColGoldBtn, true, () => { gm.SaveGame(); ShowToast("Zapisano stan Warowni!"); }, 50);
-            AddLayoutButton(body, gm.State.soundEnabled ? "DŹWIĘK: WŁĄCZONY (Kliknij, aby wyciszyć)" : "DŹWIĘK: WYCISZONY (Kliknij, aby włączyć)", ColMidPanel, true, () => gm.ToggleSound(), 48);
+            AddLayoutText(body, $"Plik zapisu JSON:\n{Application.persistentDataPath}", 13, ColMuted, 52);
+            AddLayoutButton(body, "ZAPISZ STAN GRY TERAZ", ColGoldBtn, true, () => { gm.SaveGame(); ShowToast("Zapisano stan Warowni!"); }, 48);
+            AddLayoutButton(body, gm.State.musicEnabled ? "MUZYKA MEDIEVAL: WŁĄCZONA (Kliknij, aby wyciszyć)" : "MUZYKA MEDIEVAL: WYCISZONA (Kliknij, aby włączyć)", ColMidPanel, true, () => gm.ToggleMusic(), 46);
+            AddLayoutButton(body, gm.State.soundEnabled ? "DŹWIĘK OGÓLNY (SFX + MUZ): WŁĄCZONY" : "DŹWIĘK OGÓLNY (SFX + MUZ): WYCISZONY", ColMidPanel, true, () => gm.ToggleSound(), 46);
             AddLayoutButton(body, "NOWA GRA (RESET I WYBÓR ŚCIEŻKI)", new Color(0.45f, 0.14f, 0.12f, 0.96f), true, () =>
             {
                 gm.ResetToStartScreen();
                 OpenModal("start");
-            }, 48);
+            }, 46);
         }
 
         // === OFFLINE REPORT MODAL ===
@@ -668,13 +757,122 @@ namespace WarowniaCechu.UI
             return t;
         }
 
-        private void CreateTopButton(Transform parent, string label, Color bg, UnityEngine.Events.UnityAction onClick)
+        // === INTERACTIVE 2x2 MINIMAP ===
+        private void BuildMinimap()
+        {
+            _minimapPanel = CreatePanel("MinimapPanel", _hudGroup.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-316, 82), new Vector2(-18, 272), ColDarkPanel);
+            AddBorder(_minimapPanel, ColBorderGold);
+
+            Text header = CreateText("MinimapHdr", _minimapPanel.transform, "MAPA CZTERECH KRAIN [M] — Kliknij, aby iść", 11, TextAnchor.UpperCenter, ColGoldBright, FontStyle.Bold);
+            SetPadding(header.rectTransform, 4, 4, 4, 166);
+
+            GameObject mapArea = CreatePanel("MapArea", _minimapPanel.transform, new Vector2(0, 0), new Vector2(1, 1), new Vector2(6, 6), new Vector2(-6, -24), new Color(0.08f, 0.07f, 0.05f, 1f));
+            _minimapCanvasRect = mapArea.GetComponent<RectTransform>();
+
+            // 2x2 painted region thumbnails
+            AddMinimapTile(mapArea.transform, "NW", mapTileNW, new Vector2(0f, 0.5f), new Vector2(0.5f, 1f));
+            AddMinimapTile(mapArea.transform, "NE", mapTileNE, new Vector2(0.5f, 0.5f), new Vector2(1f, 1f));
+            AddMinimapTile(mapArea.transform, "SW", mapTileSW, new Vector2(0f, 0f), new Vector2(0.5f, 0.5f));
+            AddMinimapTile(mapArea.transform, "SE", mapTileSE, new Vector2(0.5f, 0f), new Vector2(1f, 0.5f));
+
+            // Click-to-walk handler on minimap
+            MinimapClickCatcher clicker = mapArea.AddComponent<MinimapClickCatcher>();
+            clicker.onClickNorm = (nx, ny) =>
+            {
+                if (heroController != null)
+                {
+                    heroController.WalkToNorm(nx, ny);
+                }
+            };
+
+            // Landmark dots
+            _minimapLandmarkDots.Clear();
+            GameManager gm = GameManager.Instance;
+            if (gm?.Data?.landmarks != null)
+            {
+                foreach (LandmarkDef lm in gm.Data.landmarks)
+                {
+                    float ay = 1f - lm.y;
+                    GameObject dot = CreatePanel($"LmDot_{lm.id}", mapArea.transform, new Vector2(lm.x, ay), new Vector2(lm.x, ay), new Vector2(-4, -4), new Vector2(4, 4), ColGoldBright);
+                    dot.GetComponent<Image>().raycastTarget = false;
+                    AddBorder(dot, ColInk);
+                    _minimapLandmarkDots[lm.id] = dot.GetComponent<Image>();
+                }
+            }
+
+            // Pool of encounter dots
+            _minimapEncounterDots.Clear();
+            for (int i = 0; i < 8; i++)
+            {
+                GameObject edot = CreatePanel($"EncDot_{i}", mapArea.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-3.5f, -3.5f), new Vector2(3.5f, 3.5f), new Color(0.85f, 0.40f, 0.95f, 1f));
+                edot.GetComponent<Image>().raycastTarget = false;
+                edot.SetActive(false);
+                _minimapEncounterDots.Add(edot.GetComponent<RectTransform>());
+            }
+
+            // Hero dot
+            GameObject heroDot = CreatePanel("HeroDot", mapArea.transform, new Vector2(0.234f, 0.6925f), new Vector2(0.234f, 0.6925f), new Vector2(-5, -5), new Vector2(5, 5), Color.white);
+            heroDot.GetComponent<Image>().raycastTarget = false;
+            AddBorder(heroDot, new Color(0.95f, 0.25f, 0.2f, 1f));
+            _minimapHeroDot = heroDot.GetComponent<RectTransform>();
+        }
+
+        private void AddMinimapTile(Transform parent, string name, Sprite sprite, Vector2 aMin, Vector2 aMax)
+        {
+            GameObject tile = CreatePanel($"Tile_{name}", parent, aMin, aMax, Vector2.zero, Vector2.zero, sprite != null ? Color.white : ColMidPanel);
+            Image img = tile.GetComponent<Image>();
+            img.sprite = sprite;
+            img.raycastTarget = false;
+        }
+
+        private void UpdateMinimapMarkers()
+        {
+            GameManager gm = GameManager.Instance;
+            if (gm?.State == null || _minimapHeroDot == null) return;
+
+            float hy = 1f - gm.State.heroNormY;
+            _minimapHeroDot.anchorMin = new Vector2(gm.State.heroNormX, hy);
+            _minimapHeroDot.anchorMax = new Vector2(gm.State.heroNormX, hy);
+
+            foreach (var kv in _minimapLandmarkDots)
+            {
+                if (kv.Value == null) continue;
+                bool done = gm.State.resolvedLandmarks.Contains(kv.Key);
+                kv.Value.color = done ? ColEmerald : ColGoldBright;
+            }
+
+            if (TrailEncounterManager.Instance != null)
+            {
+                var encs = TrailEncounterManager.Instance.GetActiveEncounters();
+                for (int i = 0; i < _minimapEncounterDots.Count; i++)
+                {
+                    if (i < encs.Count)
+                    {
+                        float ey = 1f - encs[i].normY;
+                        _minimapEncounterDots[i].anchorMin = new Vector2(encs[i].normX, ey);
+                        _minimapEncounterDots[i].anchorMax = new Vector2(encs[i].normX, ey);
+                        _minimapEncounterDots[i].gameObject.SetActive(true);
+                    }
+                    else
+                    {
+                        _minimapEncounterDots[i].gameObject.SetActive(false);
+                    }
+                }
+            }
+        }
+
+        private Text CreateTopButtonWithText(Transform parent, string label, Color bg, UnityEngine.Events.UnityAction onClick)
         {
             GameObject box = CreatePanel("TopBtn", parent, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, bg);
             AddBorder(box, ColGoldBright);
             Button btn = box.AddComponent<Button>();
             btn.onClick.AddListener(onClick);
-            CreateText("Lbl", box.transform, label, 13, TextAnchor.MiddleCenter, ColIvory, FontStyle.Bold);
+            return CreateText("Lbl", box.transform, label, 13, TextAnchor.MiddleCenter, ColIvory, FontStyle.Bold);
+        }
+
+        private void CreateTopButton(Transform parent, string label, Color bg, UnityEngine.Events.UnityAction onClick)
+        {
+            CreateTopButtonWithText(parent, label, bg, onClick);
         }
 
         private void AddLayoutText(Transform parent, string content, int size, Color color, float height)
@@ -751,6 +949,25 @@ namespace WarowniaCechu.UI
             Outline outline = go.AddComponent<Outline>();
             outline.effectColor = color;
             outline.effectDistance = new Vector2(2f, -2f);
+        }
+    }
+
+    public class MinimapClickCatcher : MonoBehaviour, IPointerClickHandler
+    {
+        public System.Action<float, float> onClickNorm;
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            RectTransform rt = GetComponent<RectTransform>();
+            if (rt == null || onClickNorm == null) return;
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, eventData.position, eventData.pressEventCamera, out Vector2 local))
+            {
+                Rect r = rt.rect;
+                float nx = Mathf.Clamp01((local.x - r.xMin) / r.width);
+                float nyBottomUp = Mathf.Clamp01((local.y - r.yMin) / r.height);
+                float ny = 1f - nyBottomUp; // convert UI bottom-origin to world top-origin
+                onClickNorm.Invoke(nx, ny);
+            }
         }
     }
 }

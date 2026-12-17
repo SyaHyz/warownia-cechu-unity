@@ -1,6 +1,52 @@
 {
-  "worldWidth": 2688,
-  "worldHeight": 1512,
+  "worldWidth": 5376,
+  "worldHeight": 3024,
+  "regions": [
+    {
+      "id": "nw_valley",
+      "name": "Dolina Jastrzębiej Woli",
+      "subtitle": "Rodzinne Ziemie Cechu",
+      "minX": 0.0,
+      "maxX": 0.5,
+      "minY": 0.0,
+      "maxY": 0.5,
+      "discoveryGold": 0,
+      "discoverySupplies": 0
+    },
+    {
+      "id": "ne_forest",
+      "name": "Mroczna Puszcza i Zamczysko Kruka",
+      "subtitle": "Północno-Wschodni Bór",
+      "minX": 0.5,
+      "maxX": 1.0,
+      "minY": 0.0,
+      "maxY": 0.5,
+      "discoveryGold": 85,
+      "discoverySupplies": 35
+    },
+    {
+      "id": "sw_wetlands",
+      "name": "Mgliste Rozlewiska i Przystań",
+      "subtitle": "Południowo-Zachodnie Dorzecze",
+      "minX": 0.0,
+      "maxX": 0.5,
+      "minY": 0.5,
+      "maxY": 1.0,
+      "discoveryGold": 85,
+      "discoverySupplies": 35
+    },
+    {
+      "id": "se_plains",
+      "name": "Złote Pola i Gród Graniczny",
+      "subtitle": "Południowo-Wschodni Trakt Kupiecki",
+      "minX": 0.5,
+      "maxX": 1.0,
+      "minY": 0.5,
+      "maxY": 1.0,
+      "discoveryGold": 110,
+      "discoverySupplies": 45
+    }
+  ],
   "guilds": [
     {
       "id": "alchemy",
@@ -130,16 +176,16 @@
       "id": "pk_woodpile",
       "name": "Stos Drewna",
       "kind": "supplies",
-      "x": 0.445,
-      "y": 0.488,
+      "x": 0.2225,
+      "y": 0.244,
       "rewardSupplies": 35
     },
     {
       "id": "pk_cart",
       "name": "Porzucony Wóz",
       "kind": "gold",
-      "x": 0.228,
-      "y": 0.575,
+      "x": 0.114,
+      "y": 0.2875,
       "rewardGold": 65,
       "rewardSupplies": 20
     },
@@ -147,16 +193,16 @@
       "id": "pk_north_pouch",
       "name": "Sakwa Kupca",
       "kind": "gold",
-      "x": 0.432,
-      "y": 0.205,
+      "x": 0.216,
+      "y": 0.1025,
       "rewardGold": 85
     },
     {
       "id": "pk_hill_stash",
       "name": "Skrytka Przemytników",
       "kind": "gold",
-      "x": 0.335,
-      "y": 0.095,
+      "x": 0.1675,
+      "y": 0.0475,
       "rewardGold": 95,
       "rewardSupplies": 30
     },
@@ -164,8 +210,8 @@
       "id": "pk_marsh_herbs",
       "name": "Zioła Bagienne",
       "kind": "supplies",
-      "x": 0.275,
-      "y": 0.778,
+      "x": 0.1375,
+      "y": 0.389,
       "rewardSupplies": 55,
       "rewardMorale": 4
     },
@@ -173,8 +219,8 @@
       "id": "pk_wheat_camp",
       "name": "Wędrowni Czeladnicy",
       "kind": "recruits",
-      "x": 0.548,
-      "y": 0.815,
+      "x": 0.274,
+      "y": 0.4075,
       "rewardRecruits": 8,
       "rewardGold": 30
     },
@@ -182,8 +228,8 @@
       "id": "pk_mine_ore",
       "name": "Urobek Srebra",
       "kind": "supplies",
-      "x": 0.715,
-      "y": 0.735,
+      "x": 0.3575,
+      "y": 0.3675,
       "rewardSupplies": 65,
       "rewardGold": 55
     },
@@ -191,8 +237,8 @@
       "id": "pk_east_chest",
       "name": "Kufer Cechu",
       "kind": "relic",
-      "x": 0.855,
-      "y": 0.415,
+      "x": 0.4275,
+      "y": 0.2075,
       "rewardGold": 120,
       "rewardMorale": 6
     },
@@ -200,9 +246,140 @@
       "id": "pk_pine_shrine",
       "name": "Przydrożny Świątek",
       "kind": "relic",
-      "x": 0.618,
-      "y": 0.195,
+      "x": 0.309,
+      "y": 0.0975,
       "rewardRecruits": 6,
+      "rewardMorale": 10
+    },
+    {
+      "id": "pk_ne_logs",
+      "name": "Skład Dębowych Bali",
+      "kind": "supplies",
+      "x": 0.645,
+      "y": 0.270,
+      "rewardSupplies": 70
+    },
+    {
+      "id": "pk_ne_wagon",
+      "name": "Wóz Leśnych Cieśli",
+      "kind": "supplies",
+      "x": 0.725,
+      "y": 0.130,
+      "rewardSupplies": 55,
+      "rewardGold": 60
+    },
+    {
+      "id": "pk_ne_cottage",
+      "name": "Spiżarnia Młynarza",
+      "kind": "gold",
+      "x": 0.770,
+      "y": 0.270,
+      "rewardGold": 110,
+      "rewardSupplies": 35
+    },
+    {
+      "id": "pk_ne_pass",
+      "name": "Skrytka Zwiadowców Północy",
+      "kind": "recruits",
+      "x": 0.840,
+      "y": 0.060,
+      "rewardRecruits": 10,
+      "rewardGold": 75
+    },
+    {
+      "id": "pk_ne_crag",
+      "name": "Kufer Straży Kruczej Skały",
+      "kind": "relic",
+      "x": 0.930,
+      "y": 0.310,
+      "rewardGold": 165,
+      "rewardMorale": 8
+    },
+    {
+      "id": "pk_sw_crates",
+      "name": "Skrzynie Rzecznych Przemytników",
+      "kind": "gold",
+      "x": 0.180,
+      "y": 0.790,
+      "rewardGold": 135,
+      "rewardSupplies": 30
+    },
+    {
+      "id": "pk_sw_wheat",
+      "name": "Snopy Złotego Żyta",
+      "kind": "supplies",
+      "x": 0.335,
+      "y": 0.570,
+      "rewardSupplies": 75
+    },
+    {
+      "id": "pk_sw_bridge",
+      "name": "Obóz Rzecznych Flisaków",
+      "kind": "recruits",
+      "x": 0.400,
+      "y": 0.750,
+      "rewardRecruits": 9,
+      "rewardSupplies": 25
+    },
+    {
+      "id": "pk_sw_marsh_relic",
+      "name": "Zatopiony Relikwiarz",
+      "kind": "relic",
+      "x": 0.180,
+      "y": 0.930,
+      "rewardGold": 140,
+      "rewardMorale": 12
+    },
+    {
+      "id": "pk_sw_north_boat",
+      "name": "Porzucona Łódź Kupiecka",
+      "kind": "gold",
+      "x": 0.140,
+      "y": 0.650,
+      "rewardGold": 95,
+      "rewardSupplies": 40
+    },
+    {
+      "id": "pk_se_carts",
+      "name": "Wozy ze Świeżą Mąką",
+      "kind": "supplies",
+      "x": 0.610,
+      "y": 0.655,
+      "rewardSupplies": 85
+    },
+    {
+      "id": "pk_se_hay",
+      "name": "Stogi przy Trakcie",
+      "kind": "recruits",
+      "x": 0.725,
+      "y": 0.680,
+      "rewardRecruits": 10,
+      "rewardMorale": 6
+    },
+    {
+      "id": "pk_se_gate_road",
+      "name": "Kasa Poborcy Myta",
+      "kind": "gold",
+      "x": 0.790,
+      "y": 0.880,
+      "rewardGold": 180
+    },
+    {
+      "id": "pk_se_north_pass",
+      "name": "Zasób Górskiej Rudy",
+      "kind": "supplies",
+      "x": 0.720,
+      "y": 0.570,
+      "rewardSupplies": 80,
+      "rewardGold": 70
+    },
+    {
+      "id": "pk_se_east_woods",
+      "name": "Królewski Kufer z Boru",
+      "kind": "relic",
+      "x": 0.955,
+      "y": 0.940,
+      "rewardGold": 220,
       "rewardMorale": 10
     }
   ],
@@ -210,27 +387,22 @@
     {
       "id": "signpost",
       "name": "Rozdroże Traktów",
-      "subtitle": "Tablica Ogłoszeń i Drogowskaz",
+      "subtitle": "Tablica Ogłoszeń • Dolina Jastrzębiej Woli",
       "interactLabel": "PRZECZYTAJ OGŁOSZENIA",
-      "x": 0.486,
-      "y": 0.545,
+      "x": 0.243,
+      "y": 0.2725,
       "icon": "signpost",
       "outpostGoldPerMin": 8,
       "outpostSuppliesPerMin": 4,
       "eventTitle": "Ogłoszenia na Rozdrożu",
-      "eventText": "Na spróchniałym słupie łopoczą świeże karty pergaminu. Sołtys Jastrzębiej Woli błaga o pomoc przed zarazą, krasnoludzki sztygar szuka rąk do sztolni na wschodzie, a na mokradłach po zmroku budzą się dawne upiory. Przy słupie stoi przerażony goniec gotów przekazać wieści dalej.",
+      "eventText": "Na spróchniałym słupie łopoczą świeże karty pergaminu. Sołtys Jastrzębiej Woli błaga o pomoc przed zarazą, krasnoludzki sztygar szuka rąk do sztolni, a ze wschodu i południa nadchodzą wieści o zamku w puszczy, przystani rzecznej i wielkim Grodzie Targowym. Przy słupie stoi przerażony goniec gotów przekazać wieści dalej.",
       "choices": [
         {
           "id": "sign_pay_scout",
           "label": "Opłać gońca i wyślij zwiadowców na trakt",
           "sublabel": "Koszt: 30 Orenów • +8 Rekrutów, +10 Morale, sojuszniczy posterunek",
           "requiredMinGold": 30,
-          "effect": {
-            "gold": -30,
-            "recruits": 8,
-            "morale": 10,
-            "claimOutpost": true
-          },
+          "effect": { "gold": -30, "recruits": 8, "morale": 10, "claimOutpost": true },
           "outcomeTitle": "Trakt Zabezpieczony",
           "outcomeText": "Goniec rozniósł wieść o powrocie Cechu. Kilku młodych ochotników stawiło się pod Twój sztandar, a kupcy chętniej korzystają z rozdroża."
         },
@@ -238,12 +410,7 @@
           "id": "sign_free_banner",
           "label": "Zawieś sztandar Cechu i obiecaj ochronę za dziesięcinę",
           "sublabel": "+50 Orenów, +20 Zasobów • -4 Morale, sojuszniczy posterunek",
-          "effect": {
-            "gold": 50,
-            "supplies": 20,
-            "morale": -4,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 50, "supplies": 20, "morale": -4, "claimOutpost": true },
           "outcomeTitle": "Myto Cechowe",
           "outcomeText": "Wędrowcy mruczą pod nosem, lecz płacą srebrniki za bezpieczny przejazd. Kasa Obozu szybko się napełnia."
         },
@@ -252,12 +419,7 @@
           "label": "[Wiara] Poświęć rozdroże znakiem ochrony",
           "sublabel": "Wymaga ścieżki Wiary • +45 Orenów, +10 Rekrutów, +14 Morale",
           "requiredGuild": "faith",
-          "effect": {
-            "gold": 45,
-            "recruits": 10,
-            "morale": 14,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 45, "recruits": 10, "morale": 14, "claimOutpost": true },
           "outcomeTitle": "Błogosławione Rozdroże",
           "outcomeText": "Wykuty na słupie znak ochronny lśni w zmierzchu. Chłopi składają drobne dary i przyprowadzają synów na naukę do Twojego Obozu."
         }
@@ -270,10 +432,10 @@
     {
       "id": "village",
       "name": "Jastrzębia Wola",
-      "subtitle": "Słowiańska Wioska pod Strzechą",
+      "subtitle": "Słowiańska Wioska • Dolina",
       "interactLabel": "WEJDŹ DO WIOSKI",
-      "x": 0.355,
-      "y": 0.415,
+      "x": 0.1775,
+      "y": 0.2075,
       "icon": "village",
       "outpostGoldPerMin": 22,
       "outpostSuppliesPerMin": 14,
@@ -285,13 +447,7 @@
           "label": "[Alchemia] Uwarz wywar z jaskółczego ziela i oczyść studnię",
           "sublabel": "Wymaga ścieżki Alchemii • +130 Orenów, +40 Zasobów, +12 Rekrutów, +18 Morale",
           "requiredGuild": "alchemy",
-          "effect": {
-            "gold": 130,
-            "supplies": 40,
-            "recruits": 12,
-            "morale": 18,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 130, "supplies": 40, "recruits": 12, "morale": 18, "claimOutpost": true },
           "outcomeTitle": "Uzdrowiona Wioska",
           "outcomeText": "Twój wywar błyskawicznie zbił gorączkę. Wdzięczna Jastrzębia Wola ogłasza się lennem Twojego Cechu, regularnie śląc zioła, zboże i Oreny."
         },
@@ -300,13 +456,7 @@
           "label": "Przekaż zapasy z Obozu i zorganizuj kwarantannę",
           "sublabel": "Koszt: 35 Zasobów • +90 Orenów, +10 Rekrutów, +12 Morale",
           "requiredMinSupplies": 35,
-          "effect": {
-            "supplies": -35,
-            "gold": 90,
-            "recruits": 10,
-            "morale": 12,
-            "claimOutpost": true
-          },
+          "effect": { "supplies": -35, "gold": 90, "recruits": 10, "morale": 12, "claimOutpost": true },
           "outcomeTitle": "Pomocna Dłoń",
           "outcomeText": "Czyste opatrunki i zapasy z Obozu uratowały chorych. Sołtys z wdzięcznością zobowiązuje się wspierać Twój obóz dostawami."
         },
@@ -314,12 +464,7 @@
           "id": "vil_harsh_tax",
           "label": "Zażądaj wysokiej zapłaty z góry za wsparcie medyczne",
           "sublabel": "+175 Orenów, +25 Zasobów • -14 Morale",
-          "effect": {
-            "gold": 175,
-            "supplies": 25,
-            "morale": -14,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 175, "supplies": 25, "morale": -14, "claimOutpost": true },
           "outcomeTitle": "Twarda Umowa",
           "outcomeText": "Chłopi oddali ostatnie zaskórniaki. Złoto ciąży w sakwie, ale w oczach wieśniaków pozostał chłodny żal."
         }
@@ -332,27 +477,22 @@
     {
       "id": "bridge",
       "name": "Kamienny Most",
-      "subtitle": "Przeprawa nad Rzeką",
+      "subtitle": "Przeprawa nad Rzeką • Dolina",
       "interactLabel": "ZBADAJ MOST",
-      "x": 0.59,
-      "y": 0.49,
+      "x": 0.295,
+      "y": 0.245,
       "icon": "bridge",
       "outpostGoldPerMin": 18,
       "outpostSuppliesPerMin": 6,
       "eventTitle": "Myto zbirów na Kamiennym Moście",
-      "eventText": "Grupka dezerterów w połatanych przeszywanicach zagrodziła kamienny most przewróconym wozem. Ich herszt stuka buzdyganem o poręcz: „Kto chce na wschód do sztolni albo do kręgu menhirów, płaci myto. Chyba że wolisz sprawdzić, czy Twoja stal równie ostra jak język.”",
+      "eventText": "Grupka dezerterów w połatanych przeszywanicach zagrodziła kamienny most przewróconym wozem. Ich herszt stuka buzdyganem o poręcz: „Kto chce na wschód do puszczy albo do kręgu menhirów, płaci myto. Chyba że wolisz sprawdzić, czy Twoja stal równie ostra jak język.”",
       "choices": [
         {
           "id": "br_smithy",
           "label": "[Kuźnia] Rozbrój herszta mistrzowskim pchnięciem i zabierz ich oręż",
           "sublabel": "Wymaga ścieżki Kuźni • +110 Orenów, +55 Zasobów, +12 Morale",
           "requiredGuild": "smithy",
-          "effect": {
-            "gold": 110,
-            "supplies": 55,
-            "morale": 12,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 110, "supplies": 55, "morale": 12, "claimOutpost": true },
           "outcomeTitle": "Złamana Stal Bandytów",
           "outcomeText": "Jednym ruchem pękłeś zardzewiałą broń herszta. Bandyci uciekli w krzaki, zostawiając cały wóz z żelazem i zrabowanym srebrem."
         },
@@ -361,13 +501,7 @@
           "label": "Przeprowadź szturm z rekrutami Cechu",
           "sublabel": "Wymaga 12 Rekrutów • -3 Rekrutów, +120 Orenów, +30 Zasobów, +8 Morale",
           "requiredMinRecruits": 12,
-          "effect": {
-            "recruits": -3,
-            "gold": 120,
-            "supplies": 30,
-            "morale": 8,
-            "claimOutpost": true
-          },
+          "effect": { "recruits": -3, "gold": 120, "supplies": 30, "morale": 8, "claimOutpost": true },
           "outcomeTitle": "Most Odbity Siłą",
           "outcomeText": "Krótka potyczka oczyściła przeprawę. Kilku ludzi odniosło rany, ale trakt na wschód stoi już otworem dla karawan."
         },
@@ -376,12 +510,7 @@
           "label": "Wykup przejście i przekup część dezerterów do służby",
           "sublabel": "Koszt: 70 Orenów • +9 Rekrutów, +4 Morale",
           "requiredMinGold": 70,
-          "effect": {
-            "gold": -70,
-            "recruits": 9,
-            "morale": 4,
-            "claimOutpost": true
-          },
+          "effect": { "gold": -70, "recruits": 9, "morale": 4, "claimOutpost": true },
           "outcomeTitle": "Najemnicy na Żołdzie",
           "outcomeText": "Złoto rozwiązało języki i zamknęło spór bez rozlewu krwi. Część weteranów porzuciła rozbój, by służyć w Twoim Obozie."
         }
@@ -396,8 +525,8 @@
       "name": "Ruiny Strażnicy",
       "subtitle": "Wzgórze na Północnym Zachodzie",
       "interactLabel": "ZBADAJ RUINY",
-      "x": 0.165,
-      "y": 0.175,
+      "x": 0.0825,
+      "y": 0.0875,
       "icon": "ruins",
       "outpostGoldPerMin": 16,
       "outpostSuppliesPerMin": 12,
@@ -409,12 +538,7 @@
           "label": "[Alchemia] Podłóż zatrutą przynętę i wystrzelaj osłabione bestie",
           "sublabel": "Wymaga ścieżki Alchemii • +140 Orenów, +45 Zasobów, +12 Morale",
           "requiredGuild": "alchemy",
-          "effect": {
-            "gold": 140,
-            "supplies": 45,
-            "morale": 12,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 140, "supplies": 45, "morale": 12, "claimOutpost": true },
           "outcomeTitle": "Czyste Niebo nad Wzgórzem",
           "outcomeText": "Alchemiczna pułapka zadziałała bezbłędnie. Odzyskałeś stare księgi rachunkowe i urządziłeś w ruinach punkt obserwacyjny."
         },
@@ -423,13 +547,7 @@
           "label": "Odbuduj palisadę z rekrutami i przepędź stado",
           "sublabel": "Koszt: 40 Zasobów • +120 Orenów, +6 Rekrutów, +10 Morale",
           "requiredMinSupplies": 40,
-          "effect": {
-            "supplies": -40,
-            "gold": 120,
-            "recruits": 6,
-            "morale": 10,
-            "claimOutpost": true
-          },
+          "effect": { "supplies": -40, "gold": 120, "recruits": 6, "morale": 10, "claimOutpost": true },
           "outcomeTitle": "Odbudowana Strażnica",
           "outcomeText": "Pochodnie i belki szybko przegoniły harpie. Z wieży widać teraz całą dolinę, co przyciąga nowych ochotników."
         },
@@ -437,11 +555,7 @@
           "id": "wt_sneak",
           "label": "Zakradnij się po skrzynię i wycofaj bez walki",
           "sublabel": "+95 Orenów, +15 Zasobów",
-          "effect": {
-            "gold": 95,
-            "supplies": 15,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 95, "supplies": 15, "claimOutpost": true },
           "outcomeTitle": "Cichy Łup",
           "outcomeText": "Wykorzystując zmierzch, wyniosłeś ciężką skrzynię ze złotem, zanim stado poderwało się do lotu."
         }
@@ -454,10 +568,10 @@
     {
       "id": "standing_stones",
       "name": "Krąg Menhirów",
-      "subtitle": "Miejsce Mocy na Wschodzie",
+      "subtitle": "Miejsce Mocy • Dolina",
       "interactLabel": "DOTKNIJ MENHIRU",
-      "x": 0.725,
-      "y": 0.285,
+      "x": 0.3625,
+      "y": 0.1425,
       "icon": "runes",
       "outpostGoldPerMin": 20,
       "outpostSuppliesPerMin": 18,
@@ -469,12 +583,7 @@
           "label": "[Wiara] Odnów pradawny glif i zharmonizuj Miejsce Mocy",
           "sublabel": "Wymaga ścieżki Wiary • +150 Orenów, +55 Zasobów, +20 Morale",
           "requiredGuild": "faith",
-          "effect": {
-            "gold": 150,
-            "supplies": 55,
-            "morale": 20,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 150, "supplies": 55, "morale": 20, "claimOutpost": true },
           "outcomeTitle": "Przebudzony Krąg",
           "outcomeText": "Kamienie rozbłysły spokojnym błękitem. Moc spłynęła ku Twojemu Obozowi, wypełniając ludzi odwagą i przyciągając pielgrzymów."
         },
@@ -482,12 +591,7 @@
           "id": "st_harvest",
           "label": "Zbierz kryształy mocy wokół kręgu dla rzemieślników",
           "sublabel": "+85 Orenów, +70 Zasobów • -6 Morale",
-          "effect": {
-            "gold": 85,
-            "supplies": 70,
-            "morale": -6,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 85, "supplies": 70, "morale": -6, "claimOutpost": true },
           "outcomeTitle": "Odłamki Mocy",
           "outcomeText": "Twoi ludzie wydobyli cenne odłamki kamienia runicznego. Krąg ucichł, lecz warsztaty w Obozie zyskały rzadki budulec."
         },
@@ -496,13 +600,7 @@
           "label": "Złóż dar z ziół i srebra w podzięce duchom puszczy",
           "sublabel": "Koszt: 40 Orenów • +60 Zasobów, +14 Morale, +8 Rekrutów",
           "requiredMinGold": 40,
-          "effect": {
-            "gold": -40,
-            "supplies": 60,
-            "morale": 14,
-            "recruits": 8,
-            "claimOutpost": true
-          },
+          "effect": { "gold": -40, "supplies": 60, "morale": 14, "recruits": 8, "claimOutpost": true },
           "outcomeTitle": "Przymierze z Knieją",
           "outcomeText": "Las przyjął ofiarę. Miejscowi drwale i zielarze przestali bać się tej polany i zaczęli znosić dary do Obozu."
         }
@@ -515,10 +613,10 @@
     {
       "id": "herb_glade",
       "name": "Polana Jaskółczego Ziela",
-      "subtitle": "Głęboka Puszcza na Północnym Wschodzie",
+      "subtitle": "Głęboka Puszcza • Dolina",
       "interactLabel": "ZBADAJ POLANĘ",
-      "x": 0.838,
-      "y": 0.185,
+      "x": 0.419,
+      "y": 0.0925,
       "icon": "herbs",
       "outpostGoldPerMin": 18,
       "outpostSuppliesPerMin": 26,
@@ -530,12 +628,7 @@
           "label": "[Alchemia] Zbierz jedynie dojrzałe pędy, nie raniąc korzeni",
           "sublabel": "Wymaga ścieżki Alchemii • +120 Orenów, +95 Zasobów, +14 Morale",
           "requiredGuild": "alchemy",
-          "effect": {
-            "gold": 120,
-            "supplies": 95,
-            "morale": 14,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 120, "supplies": 95, "morale": 14, "claimOutpost": true },
           "outcomeTitle": "Równowaga Zielarza",
           "outcomeText": "Duch boru cofnął się w cień, uznając Twój szacunek dla puszczy. Polana stała się niewyczerpanym źródłem najcenniejszych ziół."
         },
@@ -544,13 +637,7 @@
           "label": "[Wiara] Złóż dawną przysięgę strażnika lasu",
           "sublabel": "Wymaga ścieżki Wiary • +90 Orenów, +75 Zasobów, +10 Rekrutów, +16 Morale",
           "requiredGuild": "faith",
-          "effect": {
-            "gold": 90,
-            "supplies": 75,
-            "recruits": 10,
-            "morale": 16,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 90, "supplies": 75, "recruits": 10, "morale": 16, "claimOutpost": true },
           "outcomeTitle": "Błogosławieństwo Boru",
           "outcomeText": "Wilki i kruki zamilkły. Leśni osadnicy, widząc pokój z Leszym, gromadnie dołączyli do Twojego Cechu."
         },
@@ -558,12 +645,7 @@
           "id": "hg_clear",
           "label": "Wykarczuj skraj polany pochodniami i zabierz wszystkie zioła",
           "sublabel": "+140 Orenów, +110 Zasobów • -16 Morale",
-          "effect": {
-            "gold": 140,
-            "supplies": 110,
-            "morale": -16,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 140, "supplies": 110, "morale": -16, "claimOutpost": true },
           "outcomeTitle": "Dym nad Puszczą",
           "outcomeText": "Wozy uginają się od ziół i drewna, lecz w nocy pod obozem długo rozlegało się złowrogie wycie wilków."
         }
@@ -576,10 +658,10 @@
     {
       "id": "mine",
       "name": "Żelazne Sztolnie",
-      "subtitle": "Kopalnia pod Skalnym Urwiskiem",
+      "subtitle": "Kopalnia pod Urwiskiem • Dolina",
       "interactLabel": "WEJDŹ DO SZTOLNI",
-      "x": 0.805,
-      "y": 0.725,
+      "x": 0.4025,
+      "y": 0.3625,
       "icon": "mine",
       "outpostGoldPerMin": 28,
       "outpostSuppliesPerMin": 24,
@@ -591,13 +673,7 @@
           "label": "[Kuźnia] Wzmocnij stemple żelaznymi klamrami i osobiście ubij bestię",
           "sublabel": "Wymaga ścieżki Kuźni • +190 Orenów, +85 Zasobów, +10 Rekrutów, +14 Morale",
           "requiredGuild": "smithy",
-          "effect": {
-            "gold": 190,
-            "supplies": 85,
-            "recruits": 10,
-            "morale": 14,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 190, "supplies": 85, "recruits": 10, "morale": 14, "claimOutpost": true },
           "outcomeTitle": "Krasnoludzkie Braterstwo",
           "outcomeText": "„Taki fach to ja rozumiem!” — ryknął sztygar. Wózki z rudą srebra ruszyły z kopyta prosto do Twojego Obozu."
         },
@@ -606,13 +682,7 @@
           "label": "Dostarcz drewno i ludzi do odbudowy chodnika",
           "sublabel": "Koszt: 45 Zasobów • +165 Orenów, +8 Rekrutów, +10 Morale",
           "requiredMinSupplies": 45,
-          "effect": {
-            "supplies": -45,
-            "gold": 165,
-            "recruits": 8,
-            "morale": 10,
-            "claimOutpost": true
-          },
+          "effect": { "supplies": -45, "gold": 165, "recruits": 8, "morale": 10, "claimOutpost": true },
           "outcomeTitle": "Otwarta Żyła Srebra",
           "outcomeText": "Sztolnia znów rozbrzmiewa stukotem kilofów. Górnicy regularnie odsyłają Ci część urobku."
         },
@@ -621,12 +691,7 @@
           "label": "Wykup całą kopalnię od zdesperowanego sztygara",
           "sublabel": "Koszt: 110 Orenów • +120 Zasobów, +12 Rekrutów",
           "requiredMinGold": 110,
-          "effect": {
-            "gold": -110,
-            "supplies": 120,
-            "recruits": 12,
-            "claimOutpost": true
-          },
+          "effect": { "gold": -110, "supplies": 120, "recruits": 12, "claimOutpost": true },
           "outcomeTitle": "Kopalnia Cechu",
           "outcomeText": "Sztolnie przeszły na własność Warowni. Górnicy pracują teraz bezpośrednio pod Twoim sztandarem."
         }
@@ -639,10 +704,10 @@
     {
       "id": "forge_cottage",
       "name": "Kuźnia pod Urwiskiem",
-      "subtitle": "Dymiąca Chata Mistrza Kowala",
+      "subtitle": "Chata Mistrza Kowala • Dolina",
       "interactLabel": "POROZMAWIAJ Z KOWALEM",
-      "x": 0.905,
-      "y": 0.835,
+      "x": 0.4525,
+      "y": 0.4175,
       "icon": "forge",
       "outpostGoldPerMin": 26,
       "outpostSuppliesPerMin": 12,
@@ -654,12 +719,7 @@
           "label": "[Kuźnia] Stań u boku mistrza i wspólnie zahartujcie ostrze",
           "sublabel": "Wymaga ścieżki Kuźni • +210 Orenów, +14 Morale, +8 Rekrutów",
           "requiredGuild": "smithy",
-          "effect": {
-            "gold": 210,
-            "morale": 14,
-            "recruits": 8,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 210, "morale": 14, "recruits": 8, "claimOutpost": true },
           "outcomeTitle": "Mistrzowskie Ostrze",
           "outcomeText": "Wspólna praca przy kowadle zaowocowała arcydziełem. Kupcy zapłacili podwójnie, a czeladnicy kowala dołączyli do Twojej kuźni."
         },
@@ -668,12 +728,7 @@
           "label": "Przekaż 50 Zasobów na dokończenie kontraktu",
           "sublabel": "Koszt: 50 Zasobów • +185 Orenów, +8 Morale",
           "requiredMinSupplies": 50,
-          "effect": {
-            "supplies": -50,
-            "gold": 185,
-            "morale": 8,
-            "claimOutpost": true
-          },
+          "effect": { "supplies": -50, "gold": 185, "morale": 8, "claimOutpost": true },
           "outcomeTitle": "Zyskowny Kontrakt",
           "outcomeText": "Kowal dokończył miecze przed terminem i uczciwie podzielił się królewską nagrodą."
         },
@@ -682,13 +737,7 @@
           "label": "Zaoferuj kowalowi stały kontrakt i ochronę Obozu",
           "sublabel": "Koszt: 60 Orenów • +14 Rekrutów, +40 Zasobów, +6 Morale",
           "requiredMinGold": 60,
-          "effect": {
-            "gold": -60,
-            "recruits": 14,
-            "supplies": 40,
-            "morale": 6,
-            "claimOutpost": true
-          },
+          "effect": { "gold": -60, "recruits": 14, "supplies": 40, "morale": 6, "claimOutpost": true },
           "outcomeTitle": "Płatnerze pod Sztandarem",
           "outcomeText": "Cała kuźnia pracuje odtąd na rzecz Twojego Cechu, regularnie dostarczając broń i pancerze."
         }
@@ -701,103 +750,655 @@
     {
       "id": "marsh_circle",
       "name": "Uroczysko Mokradeł",
-      "subtitle": "Mgliste Bagna na Południowym Zachodzie",
+      "subtitle": "Mgliste Bagna • Dolina",
       "interactLabel": "STAW CZOŁA KLĄTWIE",
-      "x": 0.125,
-      "y": 0.815,
+      "x": 0.0625,
+      "y": 0.4075,
       "icon": "marsh",
       "outpostGoldPerMin": 35,
       "outpostSuppliesPerMin": 25,
       "eventTitle": "Cień Pradawnej Klątwy na Uroczysku",
-      "eventText": "Gęsta biała mgła ściele się pośród zatopionych kamiennych łuków. Tutaj bije źródło niepokoju całej doliny: zjawa dawnego kasztelana strzeże zatopionego skarbca i zsyła zmory na okoliczne trakty. Czas zakończyć jego udrękę raz na zawsze!",
+      "eventText": "Gęsta biała mgła ściele się pośród zatopionych kamiennych łuków. Tutaj bije źródło niepokoju zachodniej doliny: zjawa dawnego kasztelana strzeże zatopionego skarbca i zsyła zmory na okoliczne trakty.",
       "choices": [
         {
           "id": "mr_triumph",
           "label": "[Wiara] Odpraw uroczysty egzorcyzm i uwolnij duszę kasztelana",
           "sublabel": "Wymaga ścieżki Wiary • +320 Orenów, +90 Zasobów, +25 Morale",
           "requiredGuild": "faith",
-          "effect": {
-            "gold": 320,
-            "supplies": 90,
-            "morale": 25,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 320, "supplies": 90, "morale": 25, "claimOutpost": true },
           "outcomeTitle": "Mgła Opadła nad Doliną",
-          "outcomeText": "Zjawa pochyliła głowę i rozwiała się w promieniach świtu. Zatopiony skarbiec odsłonił swe bogactwa, a cała kraina świętuje triumf Warowni Cechu!"
+          "outcomeText": "Zjawa pochyliła głowę i rozwiała się w promieniach świtu. Zatopiony skarbiec odsłonił swe bogactwa!"
         },
         {
           "id": "mr_alchemy",
           "label": "[Alchemia] Wypij mistrzowskie eliksiry i rozbij upiora w pojedynku",
           "sublabel": "Wymaga ścieżki Alchemii • +300 Orenów, +100 Zasobów, +20 Morale",
           "requiredGuild": "alchemy",
-          "effect": {
-            "gold": 300,
-            "supplies": 100,
-            "morale": 20,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 300, "supplies": 100, "morale": 20, "claimOutpost": true },
           "outcomeTitle": "Triumf Alchemika",
-          "outcomeText": "Z żyłami pełnymi Jaskółki i ostrzem natartym olejem pokonałeś zmorę w krótkim, zabójczym starciu. Dolina jest wolna!"
+          "outcomeText": "Z żyłami pełnymi Jaskółki i ostrzem natartym olejem pokonałeś zmorę w krótkim, zabójczym starciu."
         },
         {
           "id": "mr_smithy",
           "label": "[Kuźnia] Przebij upiora świeżo wykutym srebrnym ostrzem",
           "sublabel": "Wymaga ścieżki Kuźni • +340 Orenów, +80 Zasobów, +20 Morale",
           "requiredGuild": "smithy",
-          "effect": {
-            "gold": 340,
-            "supplies": 80,
-            "morale": 20,
-            "claimOutpost": true
-          },
+          "effect": { "gold": 340, "supplies": 80, "morale": 20, "claimOutpost": true },
           "outcomeTitle": "Srebro Przecięło Mrok",
-          "outcomeText": "Srebrna klinga rozcięła upiorną zbroję jednym ciosem. Skarb kasztelana i chwała pogromcy należą do Twojego Cechu!"
+          "outcomeText": "Srebrna klinga rozcięła upiorną zbroję jednym ciosem. Skarb kasztelana należy do Twojego Cechu!"
         },
         {
           "id": "mr_assault",
-          "label": "Poprowadź wszystkich rekrutów Cechu z pochodniami i żelazem",
+          "label": "Poprowadź rekrutów Cechu z pochodniami i żelazem",
           "sublabel": "Wymaga 20 Rekrutów • -6 Rekrutów, +260 Orenów, +70 Zasobów, +12 Morale",
           "requiredMinRecruits": 20,
-          "effect": {
-            "recruits": -6,
-            "gold": 260,
-            "supplies": 70,
-            "morale": 12,
-            "claimOutpost": true
-          },
+          "effect": { "recruits": -6, "gold": 260, "supplies": 70, "morale": 12, "claimOutpost": true },
           "outcomeTitle": "Zwycięstwo Okupione Krwią",
-          "outcomeText": "Po zaciętej walce wśród bagiennych oparów klątwa została złamana. Cech poniósł straty, lecz odzyskał pokój dla całej krainy."
+          "outcomeText": "Po zaciętej walce wśród bagiennych oparów klątwa została złamana."
         }
       ],
       "repeatableTitle": "Oczyszczone Uroczysko",
       "repeatableText": "Spokojne mokradła obfitują w rzadkie zioła i relikty (70 Orenów → +90 Zasobów).",
       "repeatableCostGold": 70,
       "repeatableRewardSupplies": 90
+    },
+    {
+      "id": "lumber_camp",
+      "name": "Obóz Drwali w Borze",
+      "subtitle": "Leśna Wyręba • Mroczna Puszcza",
+      "interactLabel": "WEJDŹ DO OBOZU DRWALI",
+      "x": 0.690,
+      "y": 0.100,
+      "icon": "village",
+      "outpostGoldPerMin": 24,
+      "outpostSuppliesPerMin": 32,
+      "eventTitle": "Nocne Łowy Wilkołaka przy Wyrębie",
+      "eventText": "Wśród świeżo ściętych dębów płonie wielkie ognisko, a przerażeni drwale ściskają siekiery. „Panie, od trzech nocy coś wyje w młodniku i porywa woły! Jeżeli nie przepędzisz bestii, porzucimy cały skład drewna!”",
+      "choices": [
+        {
+          "id": "lc_alchemy",
+          "label": "[Alchemia] Nasącz mięso wyciągiem z wilczego łyka i zwab bestię",
+          "sublabel": "Wymaga ścieżki Alchemii • +170 Orenów, +115 Zasobów, +14 Morale",
+          "requiredGuild": "alchemy",
+          "effect": { "gold": 170, "supplies": 115, "morale": 14, "claimOutpost": true },
+          "outcomeTitle": "Spokojny Bór",
+          "outcomeText": "Osłabiony eliksirem likantrop padł po jednym cięciu. Drwale odtąd wysyłają najlepsze dębowe bale prosto do Twojej Warowni."
+        },
+        {
+          "id": "lc_smithy",
+          "label": "[Kuźnia] Przekuj siekiery drwali srebrem i stań z nimi w kręgu",
+          "sublabel": "Wymaga ścieżki Kuźni • +150 Orenów, +95 Zasobów, +12 Rekrutów, +12 Morale",
+          "requiredGuild": "smithy",
+          "effect": { "gold": 150, "supplies": 95, "recruits": 12, "morale": 12, "claimOutpost": true },
+          "outcomeTitle": "Srebrne Siekiery",
+          "outcomeText": "Wzmocnione ostrza przeraziły potwora. Najodważniejsi rębacze zaciągnęli się pod sztandar Twojego Cechu."
+        },
+        {
+          "id": "lc_guards",
+          "label": "Zostaw część rekrutów na straży obozu i wzmocnij palisadę",
+          "sublabel": "Koszt: 60 Orenów • +110 Zasobów, +8 Morale",
+          "requiredMinGold": 60,
+          "effect": { "gold": -60, "supplies": 110, "morale": 8, "claimOutpost": true },
+          "outcomeTitle": "Strzeżona Wyręba",
+          "outcomeText": "Stałe patrole z pochodniami odstraszyły drapieżnika. Tartaki znów pracują pełną parą."
+        }
+      ],
+      "repeatableTitle": "Skład Drewna Drwali",
+      "repeatableText": "Kup świeżą partię budulca od leśnych rębaczy (55 Orenów → +75 Zasobów).",
+      "repeatableCostGold": 55,
+      "repeatableRewardSupplies": 75
+    },
+    {
+      "id": "ravine_sawmill",
+      "name": "Stary Tartak nad Jarem",
+      "subtitle": "Wodne Koło i Most • Mroczna Puszcza",
+      "interactLabel": "ZBADAJ TARTAK",
+      "x": 0.715,
+      "y": 0.250,
+      "icon": "bridge",
+      "outpostGoldPerMin": 30,
+      "outpostSuppliesPerMin": 28,
+      "eventTitle": "Zablokowane Koło Młyńskie w Jarze",
+      "eventText": "Potężne koło wodne tartaku stoi nieruchomo, oplątane mokrymi wodorostami i szkieletami utopców. Młynarz zerka z dachu chaty: „Woda w jarze zaczęła bulgotać, a w nocy spod mostu wypełzają utopce. Napraw koło i oczyść bród, a dam Ci udziały w całym tartaku!”",
+      "choices": [
+        {
+          "id": "rs_smithy",
+          "label": "[Kuźnia] Załóż żelazne kraty na śluzę i wyrąb gniazdo pod mostem",
+          "sublabel": "Wymaga ścieżki Kuźni • +210 Orenów, +90 Zasobów, +14 Morale",
+          "requiredGuild": "smithy",
+          "effect": { "gold": 210, "supplies": 90, "morale": 14, "claimOutpost": true },
+          "outcomeTitle": "Żelazna Śluza",
+          "outcomeText": "Koło tartaku ruszyło z gromkim łoskotem, a zakratowany nurt nie wpuści już żadnego potwora."
+        },
+        {
+          "id": "rs_supplies",
+          "label": "Dostarcz liny i belki do naprawy mostu oraz koła",
+          "sublabel": "Koszt: 55 Zasobów • +230 Orenów, +10 Rekrutów, +10 Morale",
+          "requiredMinSupplies": 55,
+          "effect": { "supplies": -55, "gold": 230, "recruits": 10, "morale": 10, "claimOutpost": true },
+          "outcomeTitle": "Odbudowany Tartak",
+          "outcomeText": "Przeprawa przez jar znowu tętni życiem, a kupcy z zamku płacą za deski czystym złotem."
+        },
+        {
+          "id": "rs_toll",
+          "label": "Oczyść tylko most i przejmij myto z przeprawy przez jar",
+          "sublabel": "+160 Orenów, +40 Zasobów • -6 Morale",
+          "effect": { "gold": 160, "supplies": 40, "morale": -6, "claimOutpost": true },
+          "outcomeTitle": "Przeprawa Cechowa",
+          "outcomeText": "Most jest bezpieczny, choć młynarz długo jeszcze klnie pod nosem na nowe opłaty."
+        }
+      ],
+      "repeatableTitle": "Cieśle z Jaru",
+      "repeatableText": "Sprzedaj nadwyżkę drewna kupcom z północy (45 Zasobów → +135 Orenów).",
+      "repeatableCostSupplies": 45,
+      "repeatableRewardGold": 135
+    },
+    {
+      "id": "druid_sanctuary",
+      "name": "Świątynia Druidów",
+      "subtitle": "Święty Dąb • Mroczna Puszcza",
+      "interactLabel": "WEJDŹ DO GAJU",
+      "x": 0.820,
+      "y": 0.400,
+      "icon": "runes",
+      "outpostGoldPerMin": 26,
+      "outpostSuppliesPerMin": 34,
+      "eventTitle": "Rada pod Świętym Dębem",
+      "eventText": "W koronie tysiącletniego dębu kołyszą się złote lampiony, a wokół kamiennej misy stoją rzeźbione słowiańskie posągi. Siwobrody hierarcha druidów wita Cię spokojnym głosem: „Bór czuje zbliżającą się burzę. Wykaż, że Twój Cech potrafi strzec równowagi, a gaje podzielą się swą wiedzą.”",
+      "choices": [
+        {
+          "id": "ds_faith",
+          "label": "[Wiara] Odśpiewaj starą pieśń przymierza przy rzeźbionych totemach",
+          "sublabel": "Wymaga ścieżki Wiary • +220 Orenów, +100 Zasobów, +22 Morale",
+          "requiredGuild": "faith",
+          "effect": { "gold": 220, "supplies": 100, "morale": 22, "claimOutpost": true },
+          "outcomeTitle": "Przymierze Kręgu Druidów",
+          "outcomeText": "Świetliki rozświetliły cały gaj. Druidzi udzielili Twojemu Cechowi uroczystego błogosławieństwa i stałych dostaw ziół."
+        },
+        {
+          "id": "ds_alchemy",
+          "label": "[Alchemia] Wymień receptury eliksirów na rzadkie korzenie mandragory",
+          "sublabel": "Wymaga ścieżki Alchemii • +180 Orenów, +130 Zasobów, +16 Morale",
+          "requiredGuild": "alchemy",
+          "effect": { "gold": 180, "supplies": 130, "morale": 16, "claimOutpost": true },
+          "outcomeTitle": "Księga Zielarzy",
+          "outcomeText": "Wspólna destylacja przy świętym źródle wzbogaciła zielarnię o bezcenne składniki."
+        },
+        {
+          "id": "ds_gift",
+          "label": "Złóż hojny dar z kasy Obozu na utrzymanie sanktuarium",
+          "sublabel": "Koszt: 90 Orenów • +95 Zasobów, +14 Rekrutów, +16 Morale",
+          "requiredMinGold": 90,
+          "effect": { "gold": -90, "supplies": 95, "recruits": 14, "morale": 16, "claimOutpost": true },
+          "outcomeTitle": "Opiekunowie Gaju",
+          "outcomeText": "Młodzi adepci druidów ruszyli za Tobą, by wspierać rzemieślników i zielarzy w Obozie."
+        }
+      ],
+      "repeatableTitle": "Święte Źródło Druidów",
+      "repeatableText": "Zakon oferuje rzadkie ekstrakty roślinne za drobną ofiarę (60 Orenów → +85 Zasobów).",
+      "repeatableCostGold": 60,
+      "repeatableRewardSupplies": 85
+    },
+    {
+      "id": "ravenrock_castle",
+      "name": "Zamek Kruczej Skały",
+      "subtitle": "Warownia na Urwisku • Mroczna Puszcza",
+      "interactLabel": "STAŃ POD BRAMĄ ZAMKU",
+      "x": 0.925,
+      "y": 0.125,
+      "icon": "ruins",
+      "outpostGoldPerMin": 48,
+      "outpostSuppliesPerMin": 30,
+      "eventTitle": "Oblężenie Upiornego Kasztelana",
+      "eventText": "Nad przepaścią wznosi się potężny kamienny zamek z purpurowymi proporcami. Młody baron zastępuje Ci drogę na moście: „Zbuntowany garnizon zabarykadował się w stołpie, a po murach krąży skrzydlaty gryf! Odbij zamek dla korony, a zostaniesz namiestnikiem całej puszczy!”",
+      "choices": [
+        {
+          "id": "rc_smithy",
+          "label": "[Kuźnia] Skrusz bramę taranem i zestrzel gryfa srebrnym bełtem",
+          "sublabel": "Wymaga ścieżki Kuźni • +420 Orenów, +110 Zasobów, +16 Rekrutów, +20 Morale",
+          "requiredGuild": "smithy",
+          "effect": { "gold": 420, "supplies": 110, "recruits": 16, "morale": 20, "claimOutpost": true },
+          "outcomeTitle": "Zdobywca Kruczej Skały",
+          "outcomeText": "Sztandar Twojego Cechu załopotał na najwyższej baszcie. Baron wypłacił królewski żołd i oddał Ci dochody z całego lenna!"
+        },
+        {
+          "id": "rc_faith",
+          "label": "[Wiara] Złam klątwę buntu i skłoń garnizon do pokojowej kapitulacji",
+          "sublabel": "Wymaga ścieżki Wiary • +360 Orenów, +90 Zasobów, +20 Rekrutów, +24 Morale",
+          "requiredGuild": "faith",
+          "effect": { "gold": 360, "supplies": 90, "recruits": 20, "morale": 24, "claimOutpost": true },
+          "outcomeTitle": "Pokój pod Sztandarem",
+          "outcomeText": "Żołnierze opuścili broń i przysięgli wierność Twojemu Cechowi. Zamek pozostał nietknięty!"
+        },
+        {
+          "id": "rc_siege",
+          "label": "Przeprowadź pełny szturm z 25 rekrutami i machinami",
+          "sublabel": "Wymaga 25 Rekrutów • -7 Rekrutów, +380 Orenów, +100 Zasobów, +15 Morale",
+          "requiredMinRecruits": 25,
+          "effect": { "recruits": -7, "gold": 380, "supplies": 100, "morale": 15, "claimOutpost": true },
+          "outcomeTitle": "Szturm na Urwisko",
+          "outcomeText": "Po ciężkiej walce na blankach zamek padł. Skarbiec twierdzy stoi przed Tobą otworem."
+        }
+      ],
+      "repeatableTitle": "Skarbiec Kruczej Skały",
+      "repeatableText": "Garnizon zamkowy skupuje prowiant i uzbrojenie (60 Zasobów → +190 Orenów).",
+      "repeatableCostSupplies": 60,
+      "repeatableRewardGold": 190
+    },
+    {
+      "id": "river_harbor",
+      "name": "Przystań Bobrowa",
+      "subtitle": "Port Rzeczny i Karczma • Rozlewiska",
+      "interactLabel": "WEJDŹ DO PRZYSTANI",
+      "x": 0.240,
+      "y": 0.690,
+      "icon": "village",
+      "outpostGoldPerMin": 34,
+      "outpostSuppliesPerMin": 24,
+      "eventTitle": "Bunt Flisaków i Kontrabanda",
+      "eventText": "Przy drewnianych pomostach kołyszą się rzeczne krypy pełne beczek. Kapitan przystani chwyta Cię za rękaw: „Rzeczni korsarze zablokowali szlak z południa, a towar gnije w spichlerzach! Pomóż przełamać blokadę, a każda barka będzie płacić cło Twojemu Cechowi.”",
+      "choices": [
+        {
+          "id": "rh_smithy",
+          "label": "[Kuźnia] Okuj dzioby barek żelazem i rozbij pirackie łodzie",
+          "sublabel": "Wymaga ścieżki Kuźni • +240 Orenów, +70 Zasobów, +12 Rekrutów, +14 Morale",
+          "requiredGuild": "smithy",
+          "effect": { "gold": 240, "supplies": 70, "recruits": 12, "morale": 14, "claimOutpost": true },
+          "outcomeTitle": "Żelazna Flotylla",
+          "outcomeText": "Opancerzone krypy rozproszyły korsarzy w pół godziny. Port huczy od wiwatów i handlu!"
+        },
+        {
+          "id": "rh_gold",
+          "label": "Sfinansuj wykup towarów i najem rzecznej eskorty",
+          "sublabel": "Koszt: 100 Orenów • +120 Zasobów, +15 Rekrutów, +12 Morale",
+          "requiredMinGold": 100,
+          "effect": { "gold": -100, "supplies": 120, "recruits": 15, "morale": 12, "claimOutpost": true },
+          "outcomeTitle": "Sojusz z Kupcami Rzecznymi",
+          "outcomeText": "Flisacy ruszyli w rejs, a w porcie otwarto stałą faktorię Twojego Cechu."
+        },
+        {
+          "id": "rh_smuggle",
+          "label": "Dogadaj się po cichu z przemytnikami za połowę łupu",
+          "sublabel": "+260 Orenów, +50 Zasobów • -10 Morale",
+          "effect": { "gold": 260, "supplies": 50, "morale": -10, "claimOutpost": true },
+          "outcomeTitle": "Ciemne Interesy na Nabrzeżu",
+          "outcomeText": "Nocne barki bez przeszkód wpłynęły do zatoki. Złota nie brakuje, choć uczciwi rybacy spoglądają spode łba."
+        }
+      ],
+      "repeatableTitle": "Faktoria w Przystani",
+      "repeatableText": "Wyślij barkę handlową w dół rzeki (50 Zasobów → +155 Orenów).",
+      "repeatableCostSupplies": 50,
+      "repeatableRewardGold": 155
+    },
+    {
+      "id": "river_lighthouse",
+      "name": "Latarnia Rzeczna",
+      "subtitle": "Kamienna Wieża Ogniowa • Rozlewiska",
+      "interactLabel": "WEJDŹ DO LATARNI",
+      "x": 0.065,
+      "y": 0.720,
+      "icon": "signpost",
+      "outpostGoldPerMin": 24,
+      "outpostSuppliesPerMin": 18,
+      "eventTitle": "Błędny Ogień na Skalnym Cyplu",
+      "eventText": "Na szczycie kamiennej wieży płonie nienaturalnie syczący ogień, który zamiast ostrzegać żeglarzy, wabi barki prosto na skały! Latarnik leży nieprzytomny na schodach — wokół kociołka krążą mściwe mgławice.",
+      "choices": [
+        {
+          "id": "rl_alchemy",
+          "label": "[Alchemia] Wrzuć proszek oczyszczający do żaru i ocuć latarnika",
+          "sublabel": "Wymaga ścieżki Alchemii • +195 Orenów, +85 Zasobów, +18 Morale",
+          "requiredGuild": "alchemy",
+          "effect": { "gold": 195, "supplies": 85, "morale": 18, "claimOutpost": true },
+          "outcomeTitle": "Czysty Płomień Nadziei",
+          "outcomeText": "Błękitny błysk spopielił upiory. Latarnia znów bezpiecznie prowadzi statki przez mgłę."
+        },
+        {
+          "id": "rl_faith",
+          "label": "[Wiara] Wyryj znaki ochronne wokół misy ogniowej",
+          "sublabel": "Wymaga ścieżki Wiary • +180 Orenów, +65 Zasobów, +10 Rekrutów, +20 Morale",
+          "requiredGuild": "faith",
+          "effect": { "gold": 180, "supplies": 65, "recruits": 10, "morale": 20, "claimOutpost": true },
+          "outcomeTitle": "Błogosławiona Wieża",
+          "outcomeText": "Złociste światło rozproszyło mgły na całe mile. Żeglarze składają pod wieżą dziękczynne dary."
+        },
+        {
+          "id": "rl_supplies",
+          "label": "Dostarcz nową oliwę i drewno oraz wzmocnij straż wieży",
+          "sublabel": "Koszt: 40 Zasobów • +170 Orenów, +12 Morale",
+          "requiredMinSupplies": 40,
+          "effect": { "supplies": -40, "gold": 170, "morale": 12, "claimOutpost": true },
+          "outcomeTitle": "Naprawiony Sygnał",
+          "outcomeText": "Świeży ogień odpędził zjawy, a latarnik w podzięce podzielił się skarbem ze schowka."
+        }
+      ],
+      "repeatableTitle": "Strażnica Latarnika",
+      "repeatableText": "Wędrowni żeglarze szukają służby w Cechu (75 Orenów → +10 Rekrutów).",
+      "repeatableCostGold": 75,
+      "repeatableRewardRecruits": 10
+    },
+    {
+      "id": "sunken_abbey",
+      "name": "Zatopione Opactwo",
+      "subtitle": "Ruiny na Mglistej Wyspie • Rozlewiska",
+      "interactLabel": "ZBADAJ OPACTWO",
+      "x": 0.085,
+      "y": 0.900,
+      "icon": "marsh",
+      "outpostGoldPerMin": 32,
+      "outpostSuppliesPerMin": 30,
+      "eventTitle": "Dzwon Podwodnych Mnichów",
+      "eventText": "Wśród zatopionych gotyckich łuków rozlega się głuchy ton dzwonu, choć wieża dawno straciła serce. W krypcie pod wodą spoczywają iluminowane księgi i srebrne kielichy dawnego zakonu — lecz pilnują ich zjawy topielców.",
+      "choices": [
+        {
+          "id": "sa_faith",
+          "label": "[Wiara] Odpraw modlitwę za dusze mnichów i uratuj księgi zakonu",
+          "sublabel": "Wymaga ścieżki Wiary • +310 Orenów, +95 Zasobów, +24 Morale",
+          "requiredGuild": "faith",
+          "effect": { "gold": 310, "supplies": 95, "morale": 24, "claimOutpost": true },
+          "outcomeTitle": "Spokój Zatopionego Zakonu",
+          "outcomeText": "Dzwon ucichł na wieki, a wody opadły, odsłaniając bezcenne kroniki i złoto opactwa."
+        },
+        {
+          "id": "sa_alchemy",
+          "label": "[Alchemia] Użyj eliksiru oddechu pod wodą i oczyść kryptę",
+          "sublabel": "Wymaga ścieżki Alchemii • +280 Orenów, +125 Zasobów, +16 Morale",
+          "requiredGuild": "alchemy",
+          "effect": { "gold": 280, "supplies": 125, "morale": 16, "claimOutpost": true },
+          "outcomeTitle": "Skarby z Głębin",
+          "outcomeText": "Wyłowiłeś rzadkie pergaminowe receptury i skrzynie srebra bez najmniejszego zadrapania."
+        },
+        {
+          "id": "sa_plunder",
+          "label": "Szybko wyciągnij kielichy z nawy, zanim woda podniesie się na nowo",
+          "sublabel": "+240 Orenów, +50 Zasobów • -12 Morale",
+          "effect": { "gold": 240, "supplies": 50, "morale": -12, "claimOutpost": true },
+          "outcomeTitle": "Łup z Zatopionej Nawy",
+          "outcomeText": "Złoto dzwoni w jukach, choć przez kilka nocy ludziom w obozie śnił się podwodny dzwon."
+        }
+      ],
+      "repeatableTitle": "Skryptorium na Wyspie",
+      "repeatableText": "Uczeni skupują odnalezione manuskrypty (50 Zasobów → +160 Orenów).",
+      "repeatableCostSupplies": 50,
+      "repeatableRewardGold": 160
+    },
+    {
+      "id": "merchant_wreck",
+      "name": "Wrak Barki Kupieckiej",
+      "subtitle": "Mielizna w Szuwarach • Rozlewiska",
+      "interactLabel": "PRZESZUKAJ WRAK",
+      "x": 0.320,
+      "y": 0.860,
+      "icon": "forge",
+      "outpostGoldPerMin": 26,
+      "outpostSuppliesPerMin": 22,
+      "eventTitle": "Rozbitkowie na Mieliźnie",
+      "eventText": "Przechylona kupiecka barka ugrzęzła wśród trzcin, otoczona skrzyniami korzeni, jedwabiu i żelaza. Na pokładzie kuli się kilku przemoczonych żeglarzy otoczonych przez bagienne wywerny.",
+      "choices": [
+        {
+          "id": "mw_rescue",
+          "label": "Ocal załogę i eskortuj ich z ładunkiem do Przystani",
+          "sublabel": "Wymaga 14 Rekrutów • +210 Orenów, +85 Zasobów, +12 Rekrutów, +18 Morale",
+          "requiredMinRecruits": 14,
+          "effect": { "gold": 210, "supplies": 85, "recruits": 12, "morale": 18, "claimOutpost": true },
+          "outcomeTitle": "Ocalona Załoga",
+          "outcomeText": "Wdzięczni kupcy oddali połowę ładunku, a ocaleni marynarze chętnie dołączyli do Twojego taboru."
+        },
+        {
+          "id": "mw_alchemy",
+          "label": "[Alchemia] Rozrzuć bomby dymne i bezpiecznie zgarnij najcenniejsze skrzynie",
+          "sublabel": "Wymaga ścieżki Alchemii • +250 Orenów, +100 Zasobów, +14 Morale",
+          "requiredGuild": "alchemy",
+          "effect": { "gold": 250, "supplies": 100, "morale": 14, "claimOutpost": true },
+          "outcomeTitle": "Mistrzowska Akcja Ratunkowa",
+          "outcomeText": "Gęsta zasłona dymna oślepiła bestie. Uratowałeś zarówno ludzi, jak i skrzynie pełne zamorskich przypraw."
+        },
+        {
+          "id": "mw_salvage",
+          "label": "Przejmij rozrzucone skrzynie i rozbierz wrak na drewno",
+          "sublabel": "+190 Orenów, +110 Zasobów • -8 Morale",
+          "effect": { "gold": 190, "supplies": 110, "morale": -8, "claimOutpost": true },
+          "outcomeTitle": "Odzyskany Ładunek",
+          "outcomeText": "Wozy załadowane po brzegi belkami i towarami ruszyły z powrotem do Warowni."
+        }
+      ],
+      "repeatableTitle": "Przystanek Szkutników",
+      "repeatableText": "Wyślij ekipę po rzeczne towary i drewno (55 Orenów → +80 Zasobów).",
+      "repeatableCostGold": 55,
+      "repeatableRewardSupplies": 80
+    },
+    {
+      "id": "hill_windmill",
+      "name": "Młyn na Wzgórzu",
+      "subtitle": "Złote Łany Pszenicy • Złote Pola",
+      "interactLabel": "WEJDŹ DO MŁYNA",
+      "x": 0.660,
+      "y": 0.660,
+      "icon": "herbs",
+      "outpostGoldPerMin": 28,
+      "outpostSuppliesPerMin": 38,
+      "eventTitle": "Południca wśród Złotych Łanów",
+      "eventText": "Skrzydła drewnianego wiatraka obracają się ze zgrzytem, choć w południe nie ma wiatru. Żniwiarze uciekli z pól: między kłosami krąży biała zjawa z sierpem, wypalając zboże wszędzie tam, gdzie stąpnie.",
+      "choices": [
+        {
+          "id": "hw_faith",
+          "label": "[Wiara] Złóż spalony wianek ślubny na ołtarzu i uwolnij Południcę",
+          "sublabel": "Wymaga ścieżki Wiary • +230 Orenów, +135 Zasobów, +20 Morale",
+          "requiredGuild": "faith",
+          "effect": { "gold": 230, "supplies": 135, "morale": 20, "claimOutpost": true },
+          "outcomeTitle": "Uspokojone Łany",
+          "outcomeText": "Zjawa zniknęła w podmuchu ciepłego wiatru. Młynarz przysiągł dostarczać połowę mąki do Twojego Obozu."
+        },
+        {
+          "id": "hw_alchemy",
+          "label": "[Alchemia] Użyj oleju przeciw upiorom i wypal klątwę w samo południe",
+          "sublabel": "Wymaga ścieżki Alchemii • +210 Orenów, +150 Zasobów, +16 Morale",
+          "requiredGuild": "alchemy",
+          "effect": { "gold": 210, "supplies": 150, "morale": 16, "claimOutpost": true },
+          "outcomeTitle": "Ocalone Żniwa",
+          "outcomeText": "Znak i alchemiczny pył rozproszyły widmo. Całe pola pszenicy zostały ocalone!"
+        },
+        {
+          "id": "hw_buy",
+          "label": "Opłać wędrownego guślarza i skup zapasy z młyna",
+          "sublabel": "Koszt: 85 Orenów • +145 Zasobów, +10 Rekrutów, +10 Morale",
+          "requiredMinGold": 85,
+          "effect": { "gold": -85, "supplies": 145, "recruits": 10, "morale": 10, "claimOutpost": true },
+          "outcomeTitle": "Spichlerz Pełen Ziarna",
+          "outcomeText": "Guślarz odpędził marę, a chłopi z wdzięcznością otworzyli bramy spichlerza."
+        }
+      ],
+      "repeatableTitle": "Spichlerz Wiatraka",
+      "repeatableText": "Zakup świeżą mąkę i prowiant w hurtowej cenie (50 Orenów → +85 Zasobów).",
+      "repeatableCostGold": 50,
+      "repeatableRewardSupplies": 85
+    },
+    {
+      "id": "bandit_canyon",
+      "name": "Kanion Rozbójników",
+      "subtitle": "Palisada w Wąwozie • Złote Pola",
+      "interactLabel": "ZAATAKUJ OBÓZ ZBIRÓW",
+      "x": 0.905,
+      "y": 0.605,
+      "icon": "mine",
+      "outpostGoldPerMin": 36,
+      "outpostSuppliesPerMin": 26,
+      "eventTitle": "Twierdza Czerwonych Braci",
+      "eventText": "Między czerwonymi skałami wąwozu dymi ufortyfikowany obóz słynnej bandy Czerwonych Braci. W środku stoją zrabowane wozy kupieckie z całego pogranicza, a na wieżach czuwają kusznicy.",
+      "choices": [
+        {
+          "id": "bc_smithy",
+          "label": "[Kuźnia] Wzmocnij pawęże i rozbij bramę palisady w nocnym szturmie",
+          "sublabel": "Wymaga ścieżki Kuźni • +350 Orenów, +115 Zasobów, +16 Morale",
+          "requiredGuild": "smithy",
+          "effect": { "gold": 350, "supplies": 115, "morale": 16, "claimOutpost": true },
+          "outcomeTitle": "Koniec Czerwonych Braci",
+          "outcomeText": "Bełty odbiły się od stalowych tarcz. Obóz rozbójników padł, a wszystkie zrabowane wozy trafiły do Cechu!"
+        },
+        {
+          "id": "bc_assault",
+          "label": "Poprowadź zmasowany atak 22 rekrutów przez wąwóz",
+          "sublabel": "Wymaga 22 Rekrutów • -5 Rekrutów, +310 Orenów, +95 Zasobów, +14 Morale",
+          "requiredMinRecruits": 22,
+          "effect": { "recruits": -5, "gold": 310, "supplies": 95, "morale": 14, "claimOutpost": true },
+          "outcomeTitle": "Oczyszczony Wąwóz",
+          "outcomeText": "Bandyci uciekli w góry. Przejęta palisada służy teraz jako bezpieczna stanica Cechu."
+        },
+        {
+          "id": "bc_parley",
+          "label": "Zaproponuj hersztowi amnestię i służbę w Twoim taborze",
+          "sublabel": "Koszt: 110 Orenów • +18 Rekrutów, +85 Zasobów, -6 Morale",
+          "requiredMinGold": 110,
+          "effect": { "gold": -110, "recruits": 18, "supplies": 85, "morale": -6, "claimOutpost": true },
+          "outcomeTitle": "Zwerbowani Weterani",
+          "outcomeText": "Choć szlachta kręci nosem, zyskałeś kilkunastu zaprawionych w boju wojaków i cały tabor."
+        }
+      ],
+      "repeatableTitle": "Stanica w Kanionie",
+      "repeatableText": "Zwiadowcy z wąwozu przechwytują kontrabandę i werbują najemników (90 Orenów → +12 Rekrutów).",
+      "repeatableCostGold": 90,
+      "repeatableRewardRecruits": 12
+    },
+    {
+      "id": "market_town",
+      "name": "Gród Targowy",
+      "subtitle": "Warowne Miasto Kupieckie • Złote Pola",
+      "interactLabel": "WEJDŹ DO GRODU",
+      "x": 0.850,
+      "y": 0.820,
+      "icon": "forge",
+      "outpostGoldPerMin": 55,
+      "outpostSuppliesPerMin": 25,
+      "eventTitle": "Przywilej Wielkiej Gildii Kupieckiej",
+      "eventText": "Za potężną kamienną bramą i drewnianą palisadą tętni życiem największy gród całego pogranicza. Rada Miejska przyjmuje Cię w ratuszu: „Twoja sława dotarła aż na nasz rynek! Wesprzyj obronę miasta i podpisz kartę handlową, a staniesz się najbogatszym Cechem w królestwie.”",
+      "choices": [
+        {
+          "id": "mt_smithy",
+          "label": "[Kuźnia] Wykuj uroczyste uzbrojenie dla straży miejskiej",
+          "sublabel": "Wymaga ścieżki Kuźni • +460 Orenów, +90 Zasobów, +18 Rekrutów, +20 Morale",
+          "requiredGuild": "smithy",
+          "effect": { "gold": 460, "supplies": 90, "recruits": 18, "morale": 20, "claimOutpost": true },
+          "outcomeTitle": "Królewski Kontrakt Grodu",
+          "outcomeText": "Burmistrz nadał Twojemu Cechowi własną kamienicę przy rynku i dożywotni udział w mycie grodowym!"
+        },
+        {
+          "id": "mt_alchemy",
+          "label": "[Alchemia] Otwórz przy rynku aptekę Cechu i zaopatrz szpital",
+          "sublabel": "Wymaga ścieżki Alchemii • +390 Orenów, +120 Zasobów, +16 Rekrutów, +22 Morale",
+          "requiredGuild": "alchemy",
+          "effect": { "gold": 390, "supplies": 120, "recruits": 16, "morale": 22, "claimOutpost": true },
+          "outcomeTitle": "Dom Alchemików na Rynku",
+          "outcomeText": "Mieszczanie ustawiają się w kolejkach po Twoje mikstury. Złoto i wdzięczność płyną szerokim strumieniem!"
+        },
+        {
+          "id": "mt_charter",
+          "label": "Wykup oficjalną kartę kupiecką i zwerbuj rzemieślników",
+          "sublabel": "Koszt: 150 Orenów • +100 Zasobów, +22 Rekrutów, +15 Morale",
+          "requiredMinGold": 150,
+          "effect": { "gold": -150, "supplies": 100, "recruits": 22, "morale": 15, "claimOutpost": true },
+          "outcomeTitle": "Przywilej Targowy",
+          "outcomeText": "Pieczęć burmistrza otworzyła przed Twoim Obozem wszystkie jarmarki południa."
+        }
+      ],
+      "repeatableTitle": "Wielki Rynek w Grodzie",
+      "repeatableText": "Kupcy z grodu płacą najwyższą cenę w królestwie (65 Zasobów → +220 Orenów).",
+      "repeatableCostSupplies": 65,
+      "repeatableRewardGold": 220
+    },
+    {
+      "id": "kings_barrow",
+      "name": "Kurhan Dawnych Królów",
+      "subtitle": "Prastary Grobowiec • Złote Pola",
+      "interactLabel": "WEJDŹ DO KURHANU",
+      "x": 0.670,
+      "y": 0.905,
+      "icon": "runes",
+      "outpostGoldPerMin": 45,
+      "outpostSuppliesPerMin": 40,
+      "eventTitle": "Przebudzenie Króla pod Kurhanem",
+      "eventText": "Wokół porośniętego mchem kurhanu sterczą runiczne głazy, a z otwartego kamiennego wejścia bije lodowaty powiew. W głębi grobowca dawny władca powstał w runicznej zbroi — strzegąc legendarnej korony i skarbca pierwszego Cechu!",
+      "choices": [
+        {
+          "id": "kb_faith",
+          "label": "[Wiara] Przeprowadź pradawny rytuał koronacji i uspokój ducha króla",
+          "sublabel": "Wymaga ścieżki Wiary • +520 Orenów, +140 Zasobów, +28 Morale",
+          "requiredGuild": "faith",
+          "effect": { "gold": 520, "supplies": 140, "morale": 28, "claimOutpost": true },
+          "outcomeTitle": "Dziedzic Dawnych Królów",
+          "outcomeText": "Upiór władcy ukląkł i złożył u Twoich stóp koronę oraz pieczęć pierwszego Cechu. Cała kraina głosi Twój tryumf!"
+        },
+        {
+          "id": "kb_smithy",
+          "label": "[Kuźnia] Skrzyżuj srebrną klingę z królewskim mieczem w honorowym pojedynku",
+          "sublabel": "Wymaga ścieżki Kuźni • +560 Orenów, +110 Zasobów, +24 Morale",
+          "requiredGuild": "smithy",
+          "effect": { "gold": 560, "supplies": 110, "morale": 24, "claimOutpost": true },
+          "outcomeTitle": "Mistrz Srebrnego Ostrza",
+          "outcomeText": "Po iskiernym starciu w komnacie grobowej stary król z szacunkiem rozsypał się w złoty pył, zostawiając legendarny skarbiec."
+        },
+        {
+          "id": "kb_alchemy",
+          "label": "[Alchemia] Zneutralizuj trujące miazmaty i pokonaj strażnika eliksirami",
+          "sublabel": "Wymaga ścieżki Alchemii • +490 Orenów, +170 Zasobów, +24 Morale",
+          "requiredGuild": "alchemy",
+          "effect": { "gold": 490, "supplies": 170, "morale": 24, "claimOutpost": true },
+          "outcomeTitle": "Sekret Starożytnych Alchemików",
+          "outcomeText": "Oprócz królewskiego złota wyniosłeś z kurhanu niezniszczalne fiolki z dawnymi ekstraktami!"
+        },
+        {
+          "id": "kb_raid",
+          "label": "Rusz na kurhan z całym oddziałem 30 rekrutów",
+          "sublabel": "Wymaga 30 Rekrutów • -8 Rekrutów, +440 Orenów, +120 Zasobów, +16 Morale",
+          "requiredMinRecruits": 30,
+          "effect": { "recruits": -8, "gold": 440, "supplies": 120, "morale": 16, "claimOutpost": true },
+          "outcomeTitle": "Zdobyty Kurhan",
+          "outcomeText": "Po zaciętej bitwie w ciemnościach pieczęć kurhanu została złamana, a skarby trafiły do Twojej Warowni."
+        }
+      ],
+      "repeatableTitle": "Sanktuarium Kurhanu",
+      "repeatableText": "Kronikarze płacą suto za relikty z królewskich komór (55 Zasobów → +200 Orenów).",
+      "repeatableCostSupplies": 55,
+      "repeatableRewardGold": 200
     }
   ],
   "trailNews": [
     {
       "id": "news_caravan",
       "title": "Królewska Karawana na Trakcie",
-      "description": "Kupcy płacą hojnie za eliksiry i ostrza: +50% pasywnych Orenów z Obozu i placówek!",
+      "description": "Kupcy z Grodu płacą hojnie za eliksiry i ostrza: +50% pasywnych Orenów!",
       "goldMultiplier": 1.5,
-      "suppliesMultiplier": 1,
+      "suppliesMultiplier": 1.0,
       "durationSec": 65
     },
     {
       "id": "news_harvest",
-      "title": "Obfite Zbiory w Dolinie",
-      "description": "Wioski i zielarze zwożą zapasy: +60% pasywnych Zasobów!",
-      "goldMultiplier": 1,
+      "title": "Obfite Zbiory na Złotych Polach",
+      "description": "Wioski, młyny i zielarze zwożą zapasy: +60% pasywnych Zasobów!",
+      "goldMultiplier": 1.0,
       "suppliesMultiplier": 1.6,
       "durationSec": 65
     },
     {
       "id": "news_festival",
-      "title": "Jarmark pod Warownią",
-      "description": "Tłumy wędrowców z całej okolicy: +35% Orenów oraz +35% Zasobów!",
+      "title": "Wielki Jarmark w Grodzie Targowym",
+      "description": "Tłumy wędrowców z całej krainy: +35% Orenów oraz +35% Zasobów!",
       "goldMultiplier": 1.35,
       "suppliesMultiplier": 1.35,
+      "durationSec": 70
+    },
+    {
+      "id": "news_river_flotilla",
+      "title": "Flotylla Kupiecka w Przystani Bobrowej",
+      "description": "Barki z południa skupują rzemiosło Cechu: +45% Orenów i +20% Zasobów!",
+      "goldMultiplier": 1.45,
+      "suppliesMultiplier": 1.2,
+      "durationSec": 65
+    },
+    {
+      "id": "news_druid_blessing",
+      "title": "Błogosławieństwo Świętego Dębu",
+      "description": "Puszcza obfituje w zioła i drewno: +55% Zasobów i +25% Orenów!",
+      "goldMultiplier": 1.25,
+      "suppliesMultiplier": 1.55,
       "durationSec": 65
     }
   ]

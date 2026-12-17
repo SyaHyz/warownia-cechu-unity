@@ -7,10 +7,10 @@ namespace WarowniaCechu.World
     public class CameraFollow2D : MonoBehaviour
     {
         public Transform target;
-        public float followSpeed = 5.5f;
-        public float minOrthoSize = 3.2f;
-        public float maxOrthoSize = 7.5f;
-        public float zoomStep = 0.8f;
+        public float followSpeed = 6.0f;
+        public float minOrthoSize = 3.5f;
+        public float maxOrthoSize = 12.0f;
+        public float zoomStep = 1.15f;
 
         private Camera _cam;
         private bool _manualPan;
@@ -20,8 +20,13 @@ namespace WarowniaCechu.World
         {
             _cam = GetComponent<Camera>();
             _cam.orthographic = true;
-            _cam.orthographicSize = 5.2f;
+            _cam.orthographicSize = 6.2f;
             _cam.backgroundColor = new Color(0.08f, 0.07f, 0.05f, 1f);
+        }
+
+        public void FocusOnTarget()
+        {
+            _manualPan = false;
         }
 
         private void LateUpdate()

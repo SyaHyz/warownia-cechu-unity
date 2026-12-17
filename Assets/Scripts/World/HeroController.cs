@@ -7,8 +7,9 @@ namespace WarowniaCechu.World
     [RequireComponent(typeof(SpriteRenderer))]
     public class HeroController : MonoBehaviour
     {
-        public float moveSpeed = 2.6f;
-        public float interactDistance = 2.15f;
+        public float moveSpeed = 3.8f;
+        public float sprintMultiplier = 1.45f;
+        public float interactDistance = 2.4f;
 
         private SpriteRenderer _sr;
         private Vector3? _targetPos;
@@ -56,9 +57,17 @@ namespace WarowniaCechu.World
         public void WalkToLandmark(LandmarkDef lm)
         {
             if (lm == null) return;
-            Vector3 dest = GameManager.NormToWorld(lm.x, Mathf.Min(0.92f, lm.y + 0.03f));
+            Vector3 dest = GameManager.NormToWorld(lm.x, Mathf.Min(0.96f, lm.y + 0.015f));
             _targetPos = dest;
             _pendingLandmark = lm;
+        }
+
+        public void WalkToNorm(float nx, float ny)
+        {
+            _pendingLandmark = null;
+            _targetPos = GameManager.NormToWorld(Mathf.Clamp(nx, 0.02f, 0.98f), Mathf.Clamp(ny, 0.03f, 0.97f));
+            CameraFollow2D cam = FindAnyObjectByType<CameraFollow2D>();
+            if (cam != null) cam.FocusOnTarget();
         }
 
         private void RefreshHeroVisual()
@@ -123,9 +132,11 @@ namespace WarowniaCechu.World
                 }
             }
 
-            // 2. WASD / Arrow movement
+            // 2. WASD / Arrow movement (hold Shift to sprint)
             float ix = Input.GetAxisRaw("Horizontal");
             float iy = Input.GetAxisRaw("Vertical");
+            bool sprinting = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+            float currentSpeed = sprinting ? moveSpeed * sprintMultiplier : moveSpeed;
             bool moving = false;
 
             if (Mathf.Abs(ix) > 0.05f || Mathf.Abs(iy) > 0.05f)
@@ -133,7 +144,7 @@ namespace WarowniaCechu.World
                 _targetPos = null;
                 _pendingLandmark = null;
                 Vector3 dir = new Vector3(ix, iy, 0f).normalized;
-                MoveClamped(dir * moveSpeed * Time.deltaTime);
+                MoveClamped(dir * currentSpeed * Time.deltaTime);
                 if (ix < -0.05f) _sr.flipX = true;
                 else if (ix > 0.05f) _sr.flipX = false;
                 moving = true;
@@ -143,14 +154,14 @@ namespace WarowniaCechu.World
                 Vector3 delta = _targetPos.Value - transform.position;
                 delta.z = 0f;
                 float dist = delta.magnitude;
-                if (dist <= 0.12f)
+                if (dist <= 0.14f)
                 {
                     transform.position = _targetPos.Value;
                     _targetPos = null;
                 }
                 else
                 {
-                    Vector3 step = delta.normalized * Mathf.Min(dist, moveSpeed * Time.deltaTime);
+                    Vector3 step = delta.normalized * Mathf.Min(dist, currentSpeed * Time.deltaTime);
                     MoveClamped(step);
                     if (delta.x < -0.05f) _sr.flipX = true;
                     else if (delta.x > 0.05f) _sr.flipX = false;
@@ -161,7 +172,7 @@ namespace WarowniaCechu.World
             // Walking bob & footsteps SFX
             if (moving)
             {
-                _walkTimer += Time.deltaTime * 11f;
+                _walkTimer += Time.deltaTime * (sprinting ? 15f : 11f);
                 float bob = Mathf.Abs(Mathf.Sin(_walkTimer)) * 0.08f;
                 transform.localScale = new Vector3(1f, 1f + bob * 0.45f, 1f);
                 ProceduralAudio.Instance?.PlayStep();
@@ -169,6 +180,7 @@ namespace WarowniaCechu.World
                 Vector2 norm = GameManager.WorldToNorm(transform.position);
                 gm.State.heroNormX = norm.x;
                 gm.State.heroNormY = norm.y;
+                gm.CheckRegionDiscovery(norm.x, norm.y);
             }
             else
             {
@@ -193,8 +205,8 @@ namespace WarowniaCechu.World
         private void MoveClamped(Vector3 delta)
         {
             Vector3 next = transform.position + delta;
-            float halfW = GameManager.WorldUnitsWidth * 0.46f;
-            float halfH = GameManager.WorldUnitsHeight * 0.44f;
+            float halfW = GameManager.WorldUnitsWidth * 0.485f;
+            float halfH = GameManager.WorldUnitsHeight * 0.475f;
             next.x = Mathf.Clamp(next.x, -halfW, halfW);
             next.y = Mathf.Clamp(next.y, -halfH, halfH);
             next.z = 0f;

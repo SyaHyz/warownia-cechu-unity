@@ -52,6 +52,7 @@ namespace WarowniaCechu.Systems
 
         public int Get(ResourceType type)
         {
+            if (type == ResourceType.Wood && VillageGameManager.Instance != null) return VillageGameManager.Instance.storedWood;
             return _stock.TryGetValue(type, out int val) ? val : 0;
         }
 
@@ -61,7 +62,7 @@ namespace WarowniaCechu.Systems
 
             if (type == ResourceType.Wood && VillageGameManager.Instance != null)
             {
-                VillageGameManager.Instance.DepositToStorage(amount);
+                VillageGameManager.Instance.AddStoredWood(amount);
                 _lastSyncedVillageWood = VillageGameManager.Instance.storedWood;
                 _stock[ResourceType.Wood] = _lastSyncedVillageWood;
                 WarowniaEventBus.RaiseResourceChanged(ResourceType.Wood, _lastSyncedVillageWood, amount);
@@ -90,7 +91,7 @@ namespace WarowniaCechu.Systems
 
             if (type == ResourceType.Wood && VillageGameManager.Instance != null)
             {
-                if (!VillageGameManager.Instance.ConsumeWoodForBuild(amount)) return false;
+                if (!VillageGameManager.Instance.ConsumeStoredWood(amount)) return false;
                 _lastSyncedVillageWood = VillageGameManager.Instance.storedWood;
                 _stock[ResourceType.Wood] = _lastSyncedVillageWood;
                 WarowniaEventBus.RaiseResourceChanged(ResourceType.Wood, _lastSyncedVillageWood, -amount);

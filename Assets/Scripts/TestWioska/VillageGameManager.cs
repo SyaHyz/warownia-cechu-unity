@@ -62,6 +62,16 @@ namespace WarowniaCechu.TestWioska
             return true;
         }
 
+        public bool ConsumeStoredWood(int amount)
+        {
+            // Used by automated machines: takes ONLY from storage (never from the wood the hero is carrying), silently.
+            if (amount <= 0) return true;
+            if (storedWood < amount) return false;
+            storedWood -= amount;
+            OnWoodChanged?.Invoke();
+            return true;
+        }
+
         public void SpawnDust(Vector3 worldPos)
         {
             if (dustPuffPrefab == null) return;
